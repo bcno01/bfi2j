@@ -1,0 +1,16 @@
+{
+  "name": "BFI-2-J 性格診断",
+  "short_name": "BFI-2-J",
+  "description": "日本語版 Big Five Inventory-2 の60項目で、5つの性格特性と15の側面を診断します(回答は端末内のみに保存)",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDF0F4",
+  "theme_color": "#EDF0F4",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

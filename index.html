@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>BFI-2-J 性格診断</title>
+<meta name="description" content="日本語版 Big Five Inventory-2(BFI-2-J)の60項目で、ビッグファイブの5特性と15側面を診断します。回答は端末の中だけに保存されます。">
+<meta name="theme-color" content="#EDF0F4">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BFI-2-J">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #EDF0F4;
+  --surface: #FFFFFF;
+  --ink: #18212F;
+  --ink2: #566174;
+  --line: #D2D9E2;
+  --accent: #223F74;
+  --on-accent: #FFFFFF;
+  --c-E: #E0A000;   /* 山吹 */
+  --c-A: #3B9A72;   /* 若竹 */
+  --c-C: #2F5FA8;   /* 藍 */
+  --c-N: #C85C8A;   /* 紅梅 */
+  --c-O: #7A66C8;   /* 藤 */
+  --serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  --sans: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+.serif { font-family: var(--serif); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---- ボタン ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 52px; padding: 0 26px; border-radius: 999px;
+  border: 1.5px solid var(--accent); background: transparent; color: var(--accent);
+  font-weight: 600; letter-spacing: .02em; text-decoration: none;
+}
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.block { width: 100%; }
+.btn:active { transform: translateY(1px); }
+.textbtn { background: none; border: 0; padding: 8px 4px; color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- ホーム ---- */
+.home { padding-top: 22px; padding-bottom: 40px; }
+.mark { font-weight: 700; letter-spacing: .08em; color: var(--ink2); font-size: .875rem; }
+.ridge { display: block; width: 100%; height: auto; margin: 6px 0 22px; overflow: visible; }
+.ridge path.fill { fill: var(--c); fill: color-mix(in srgb, var(--c) 62%, var(--paper)); stroke: var(--paper); stroke-width: 2.5; stroke-linejoin: round; }
+.ridge path.edge { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linejoin: round; }
+.ridge g.band { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 1.1s cubic-bezier(.2,.7,.15,1) both; animation-delay: calc(var(--i) * 110ms + 120ms); }
+@keyframes rise { from { transform: scaleY(.02); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+.home h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 8.4vw, 2.9rem); line-height: 1.3; letter-spacing: .02em; margin-top: 14px; }
+.lead { margin-top: 14px; color: var(--ink2); max-width: 34em; }
+.facts { margin-top: 26px; border-top: 1px solid var(--line); }
+.facts div { display: grid; grid-template-columns: 6.2em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-weight: 700; }
+.facts dd { color: var(--ink2); }
+.cta { margin-top: 28px; display: grid; gap: 12px; }
+.fine { margin-top: 18px; font-size: .8125rem; color: var(--ink2); }
+.foot { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .75rem; color: var(--ink2); line-height: 1.7; }
+.foot a { color: inherit; }
+
+/* ---- 設問 ---- */
+.quiz { padding-top: 14px; padding-bottom: 34px; min-height: 100dvh; display: flex; flex-direction: column; }
+.qbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.qbar .counter { font-weight: 700; font-size: 1.05rem; }
+.qbar .counter small { color: var(--ink2); font-weight: 500; font-size: .875rem; }
+.prog { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.prog i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .3s ease; }
+.qbody { margin-top: 34px; flex: 1; }
+.qbody.fwd { animation: slide-in .26s ease-out both; }
+.qbody.back { animation: slide-back .26s ease-out both; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes slide-back { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+.stem { font-size: .875rem; color: var(--ink2); }
+.item { font-family: var(--serif); font-weight: 600; font-size: clamp(1.35rem, 5.6vw, 1.7rem); line-height: 1.65; margin: 10px 0 26px; outline: none; min-height: 3.3em; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 62px; padding: 10px 18px;
+  border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); text-align: left;
+}
+.opt .n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink2); }
+.opt[aria-checked="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
+.opt[aria-checked="true"] .n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+@media (hover: hover) { .opt:hover { border-color: var(--accent); } }
+.autosave { margin-top: 22px; font-size: .75rem; color: var(--ink2); text-align: center; }
+
+/* ---- 結果 ---- */
+.res { padding-top: 14px; padding-bottom: 56px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.res h1 { font-family: var(--serif); font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.35; margin-top: 12px; }
+.when { color: var(--ink2); font-size: .875rem; margin-top: 4px; }
+.refpick { margin-top: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .875rem; }
+.refpick select {
+  appearance: none; -webkit-appearance: none; border: 1.5px solid var(--line); background: var(--surface) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%23778' stroke-width='1.8' stroke-linecap='round'/></svg>") no-repeat right 14px center;
+  border-radius: 999px; min-height: 44px; padding: 0 38px 0 16px; font-weight: 600;
+}
+.sum { margin-top: 32px; }
+.sum-rule { display: flex; gap: 4px; width: 88px; height: 4px; margin-bottom: 16px; }
+.sum-rule i { flex: 1; border-radius: 2px; background: var(--ink2); }
+.sum h2 { font-size: .9375rem; font-weight: 700; color: var(--ink2); }
+.sum-head { font-family: var(--serif); font-weight: 700; font-size: clamp(1.4rem, 5.8vw, 1.85rem); line-height: 1.5; margin-top: 6px; max-width: 24em; }
+.sum-p { margin-top: 12px; max-width: 36em; }
+.sum-more summary { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; cursor: pointer; font-weight: 700; color: var(--accent); list-style: none; }
+.sum-more summary::-webkit-details-marker { display: none; }
+.sum-more summary::after { content: "＋"; margin-left: .4em; }
+.sum-more[open] summary { display: none; }
+.sum-note { margin-top: 14px; font-size: .8125rem; color: var(--ink2); max-width: 38em; }
+.layout { display: block; }
+.ov { margin-top: 22px; }
+.ov-row { display: block; width: 100%; padding: 10px 0 6px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.ov-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ov-name { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 8px; }
+.ov-name::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.ov-val { font-size: .875rem; color: var(--ink2); }
+.ov-val b { color: var(--ink); font-size: 1rem; }
+.bell { display: block; width: 100%; height: auto; overflow: visible; color: var(--ink); }
+.bell .base { stroke: var(--line); stroke-width: 1; }
+.bell .all { fill: var(--c); opacity: .16; }
+.bell .upto { fill: var(--c); opacity: .5; }
+.bell .edge { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linejoin: round; }
+.bell .mean { stroke: var(--ink2); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
+.bell .you-line { stroke: var(--ink); stroke-width: 1.8; }
+.bell .you-dot { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.axis { display: flex; justify-content: space-between; font-size: .6875rem; color: var(--ink2); margin-top: 2px; }
+
+.dom { margin-top: 44px; scroll-margin-top: 12px; }
+.dom::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--c); margin-bottom: 14px; }
+.dom h2 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.3; }
+.dom h2 small { font-family: var(--sans); font-size: .8125rem; font-weight: 500; color: var(--ink2); margin-left: .6em; }
+.dom-score { margin-top: 10px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.dom-score .big { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.lvl { display: inline-block; padding: 1px 12px; border-radius: 999px; font-size: .875rem; font-weight: 700; background: color-mix(in srgb, var(--c) 20%, var(--surface)); }
+.dom p.pct { margin-top: 6px; font-size: .875rem; color: var(--ink2); }
+.dom .bellbox { margin-top: 16px; }
+.dom .about { margin-top: 14px; max-width: 36em; }
+.facets { margin-top: 18px; }
+.facets-note { font-size: .8125rem; color: var(--ink2); margin-bottom: 4px; }
+.fac { padding: 14px 0 12px; border-top: 1px solid var(--line); }
+.fac-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fac-name { font-weight: 700; }
+.fac-name small { font-weight: 400; color: var(--ink2); margin-left: .5em; font-size: .75rem; }
+.fac-score { font-size: .9375rem; }
+.fac-score .lvl { padding: 0 9px; font-size: .75rem; margin-left: 8px; }
+.track { position: relative; height: 12px; margin: 10px 0 8px; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--line); }
+.track .rng { position: absolute; top: 2px; bottom: 2px; left: 30%; width: 40%; border-radius: 4px; background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
+.track .mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--ink2); opacity: .7; }
+.track .pin { position: absolute; top: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--ink); border: 2px solid var(--paper); }
+.fac p { font-size: .875rem; color: var(--ink2); }
+
+.acts { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.acts .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fineprint { margin-top: 28px; font-size: .8125rem; color: var(--ink2); }
+
+@media (min-width: 960px) {
+  /* PC幅: 左 = 総評(スクロールしても残る)、右 = 各項目 */
+  .wrap.res-wrap { max-width: 1120px; }
+  .layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 72px; align-items: start; }
+  .side { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; scrollbar-width: thin; padding-right: 8px; }
+  .sum { margin-top: 8px; }
+  .side .sum-head { font-size: 1.5rem; }
+  .ov { margin-top: 8px; }
+}
+
+/* ---- 説明ページ ---- */
+.doc { padding-top: 14px; padding-bottom: 56px; }
+.doc h1 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.35; margin-top: 12px; }
+.doc h2 { font-family: var(--serif); font-size: 1.25rem; margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); }
+.doc p, .doc ul { margin-top: 10px; max-width: 38em; }
+.doc ul { padding-left: 1.3em; }
+.doc li { margin-top: 4px; }
+.doc table { margin-top: 12px; border-collapse: collapse; width: 100%; font-size: .875rem; }
+.doc th, .doc td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.doc th:first-child, .doc td:first-child { text-align: left; }
+.doc th { color: var(--ink2); font-weight: 600; }
+.cite { font-size: .8125rem; color: var(--ink2); padding-left: 1.4em; text-indent: -1.4em; }
+
+/* ---- ダイアログ・トースト ---- */
+dialog.sheet { width: min(420px, calc(100vw - 32px)); border: 0; border-radius: 20px; padding: 24px; background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+dialog.sheet::backdrop { background: rgba(10, 16, 28, .55); }
+dialog.sheet h3 { font-family: var(--serif); font-size: 1.2rem; }
+dialog.sheet p { margin-top: 8px; color: var(--ink2); font-size: .9375rem; }
+dialog.sheet .row { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 20px; border-radius: 999px; font-size: .875rem; z-index: 50; max-width: calc(100vw - 32px); }
+@media (prefers-reduced-motion: reduce) {
+  .ridge g.band, .qbody.fwd, .qbody.back { animation: none; }
+  .prog i, .btn:active { transition: none; transform: none; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+'use strict';
+/* ==========================================================================
+   BFI-2-J 性格診断
+   出典: Yoshino ら (2022) Frontiers in Psychology 13:924351 / 項目は大塩研公開の BFI-2-J
+   ========================================================================== */
+
+const ITEMS = [
+  { t: "積極的で，社交的である", d: 'E', f: 'soc', r: false },
+  { t: "思いやりがあり，優しい", d: 'A', f: 'com', r: false },
+  { t: "行き当たりばったりな方だ", d: 'C', f: 'org', r: true },
+  { t: "リラックスしていて，ストレスにうまく対処している", d: 'N', f: 'anx', r: true },
+  { t: "芸術的関心があまりない", d: 'O', f: 'aes', r: true },
+  { t: "積極的な性格だ", d: 'E', f: 'asr', r: false },
+  { t: "礼儀正しく，他人に敬意をもって接する", d: 'A', f: 'res', r: false },
+  { t: "だらだらと過ごす方だ", d: 'C', f: 'pro', r: true },
+  { t: "失敗を経験しても楽天的なままでいる", d: 'N', f: 'dep', r: true },
+  { t: "色々な物事に対する好奇心が強い", d: 'O', f: 'cur', r: false },
+  { t: "めったに興奮したり，熱狂したりしない", d: 'E', f: 'ene', r: true },
+  { t: "他人の欠点を見つけ出す方だ", d: 'A', f: 'tru', r: true },
+  { t: "しっかりしていて，真面目だ", d: 'C', f: 'rsp', r: false },
+  { t: "不機嫌になりやすく，感情の起伏が激しい", d: 'N', f: 'vol', r: false },
+  { t: "創意工夫が得意で，うまい方法を思いつくことができる", d: 'O', f: 'cre', r: false },
+  { t: "無口な方だ", d: 'E', f: 'soc', r: true },
+  { t: "他人のことを思って心が痛むことはほとんどない", d: 'A', f: 'com', r: true },
+  { t: "几帳面で，規則正しく整えることが好きだ", d: 'C', f: 'org', r: false },
+  { t: "神経が張り詰めることがある", d: 'N', f: 'anx', r: false },
+  { t: "芸術，音楽，文学に魅了されている", d: 'O', f: 'aes', r: false },
+  { t: "上に立つ方で，リーダーとして活動する", d: 'E', f: 'asr', r: false },
+  { t: "他人と言い争いを始める", d: 'A', f: 'res', r: true },
+  { t: "なかなか作業に取り掛かることができない", d: 'C', f: 'pro', r: true },
+  { t: "安心感を抱いており，心地よい", d: 'N', f: 'dep', r: true },
+  { t: "知的で哲学的な考察を避けるようにしている", d: 'O', f: 'cur', r: true },
+  { t: "他の人と比べて活発ではない", d: 'E', f: 'ene', r: true },
+  { t: "他人を大目に見る寛大な人間だ", d: 'A', f: 'tru', r: false },
+  { t: "少し不注意なところがある", d: 'C', f: 'rsp', r: true },
+  { t: "情緒が安定しており，簡単には取り乱さない", d: 'N', f: 'vol', r: true },
+  { t: "創造性がほとんどない", d: 'O', f: 'cre', r: true },
+  { t: "内気なところがあり，内向的である", d: 'E', f: 'soc', r: true },
+  { t: "進んで手伝おうとし，他人の利益を優先する", d: 'A', f: 'com', r: false },
+  { t: "物事をきれいに揃えたりまとめたりする", d: 'C', f: 'org', r: false },
+  { t: "多くの悩みごとを抱えている", d: 'N', f: 'anx', r: false },
+  { t: "芸術と美を重視する", d: 'O', f: 'aes', r: false },
+  { t: "人々の行動を左右するような影響力をもつことは難しいと感じる", d: 'E', f: 'asr', r: true },
+  { t: "他人を見下すことがある", d: 'A', f: 'res', r: true },
+  { t: "手際よく行動し，物事を最後までやり遂げる", d: 'C', f: 'pro', r: false },
+  { t: "よく悲しい気分になる", d: 'N', f: 'dep', r: false },
+  { t: "考え方が複雑で，深く考える人間だ", d: 'O', f: 'cur', r: false },
+  { t: "活力にあふれている", d: 'E', f: 'ene', r: false },
+  { t: "他人が考えていることを怪しんで不信感を抱く", d: 'A', f: 'tru', r: true },
+  { t: "ちゃんとしていて，いつも周りから当てにされる", d: 'C', f: 'rsp', r: false },
+  { t: "自分の感情をコントロールしている", d: 'N', f: 'vol', r: true },
+  { t: "ものごとを自由に心に思い描くのは難しい", d: 'O', f: 'cre', r: true },
+  { t: "おしゃべりな方だ", d: 'E', f: 'soc', r: false },
+  { t: "冷淡で思いやりに欠けることがある", d: 'A', f: 'com', r: true },
+  { t: "乱雑なものはそのままにして，きれいにしない", d: 'C', f: 'org', r: true },
+  { t: "不安や恐れを感じることはめったにない", d: 'N', f: 'anx', r: true },
+  { t: "詩や演劇をつまらないと思う", d: 'O', f: 'aes', r: true },
+  { t: "他の人にリーダーシップを発揮してもらうほうが良いと思う", d: 'E', f: 'asr', r: true },
+  { t: "他人に丁寧で，礼儀正しい", d: 'A', f: 'res', r: false },
+  { t: "根気強く，与えられた課題が終わるまで取り組む", d: 'C', f: 'pro', r: false },
+  { t: "憂うつになり，落胆する方だ", d: 'N', f: 'dep', r: false },
+  { t: "抽象的な知識にはほとんど関心がない", d: 'O', f: 'cur', r: true },
+  { t: "情熱を大いに表に出す", d: 'E', f: 'ene', r: false },
+  { t: "人々のいちばん良いところを思い浮かべる", d: 'A', f: 'tru', r: false },
+  { t: "無責任な行動をしてしまうことがある", d: 'C', f: 'rsp', r: true },
+  { t: "神経質で，感情的になりやすい", d: 'N', f: 'vol', r: false },
+  { t: "個性的で，新しいアイディアを思いつく", d: 'O', f: 'cre', r: false },
+];
+const NORMS = {all:{E:[2.72,0.68],soc:[2.82,0.89],asr:[2.52,0.78],ene:[2.82,0.69],A:[3.26,0.5],com:[3.26,0.63],res:[3.52,0.64],tru:[3,0.56],C:[3.18,0.58],org:[3.26,0.7],pro:[3.2,0.71],rsp:[3.07,0.64],N:[3.06,0.69],anx:[3.24,0.81],dep:[3.04,0.78],vol:[2.89,0.79],O:[3.08,0.57],cur:[3.21,0.58],aes:[2.99,0.89],cre:[3.03,0.74]},u45:{E:[2.66,0.7],soc:[2.75,0.95],asr:[2.45,0.76],ene:[2.8,0.72],A:[3.19,0.51],com:[3.21,0.66],res:[3.42,0.69],tru:[2.92,0.57],C:[3.09,0.59],org:[3.21,0.75],pro:[3.08,0.7],rsp:[2.97,0.67],N:[3.19,0.7],anx:[3.34,0.82],dep:[3.18,0.79],vol:[3.04,0.82],O:[2.99,0.58],cur:[3.21,0.62],aes:[2.88,0.93],cre:[2.89,0.73]},o45:{E:[2.76,0.65],soc:[2.88,0.83],asr:[2.58,0.78],ene:[2.83,0.67],A:[3.33,0.49],com:[3.3,0.6],res:[3.61,0.57],tru:[3.07,0.55],C:[3.26,0.57],org:[3.31,0.65],pro:[3.31,0.69],rsp:[3.17,0.61],N:[2.94,0.66],anx:[3.15,0.78],dep:[2.92,0.75],vol:[2.75,0.74],O:[3.15,0.56],cur:[3.22,0.54],aes:[3.09,0.84],cre:[3.16,0.73]},f:{E:[2.68,0.65],soc:[2.89,0.85],asr:[2.36,0.72],ene:[2.8,0.68],A:[3.29,0.51],com:[3.31,0.61],res:[3.55,0.61],tru:[3.01,0.59],C:[3.17,0.57],org:[3.25,0.71],pro:[3.17,0.68],rsp:[3.1,0.63],N:[3.11,0.7],anx:[3.3,0.79],dep:[3.07,0.79],vol:[2.96,0.79],O:[3.08,0.56],cur:[3.15,0.53],aes:[3.12,0.9],cre:[2.97,0.71]},m:{E:[2.75,0.71],soc:[2.74,0.92],asr:[2.68,0.8],ene:[2.83,0.71],A:[3.23,0.49],com:[3.21,0.64],res:[3.48,0.66],tru:[2.99,0.54],C:[3.18,0.59],org:[3.27,0.69],pro:[3.23,0.72],rsp:[3.05,0.65],N:[3,0.68],anx:[3.18,0.82],dep:[3.02,0.77],vol:[2.82,0.79],O:[3.07,0.58],cur:[3.27,0.62],aes:[2.86,0.86],cre:[3.09,0.77]}};
+
+const INSTRUCTION = '以下の項目は，あなたにどの程度あてはまりますか。最も近いと思う数字を選んでください。';
+const SCALE = ['全くあてはまらない', 'あてはまらない', 'どちらともいえない', 'あてはまる', 'とてもよくあてはまる'];
+
+/* 領域と側面(論文の並び)。hi / lo は側面ごとの短い説明(BFI-2 の側面定義にもとづく説明文) */
+const DOMAINS = [
+  { id: 'E', ja: '外向性', en: 'Extraversion',
+    hi: '人との交流や活動的な場面でエネルギーを得やすく、にぎやかな場が似合うタイプです。',
+    mid: '場面に応じて、にぎやかさと静けさのどちらにもなじめるバランス型です。',
+    lo: '静かな環境や少人数、ひとりの時間で力を発揮しやすく、落ち着いて物事に向き合うタイプです。',
+    facets: [
+      { id: 'soc', ja: '社交性', en: 'Sociability', hi: '人と一緒にいること、話すことが好きです。', lo: '静かで、ひとりや少人数の時間を好みます。' },
+      { id: 'asr', ja: '自己主張性', en: 'Assertiveness', hi: '自分の意見をはっきり言い、場を引っ張ることがあります。', lo: '控えめで、人に先を譲ることが多めです。' },
+      { id: 'ene', ja: '活力', en: 'Energy level', hi: '活動的で、熱意や興奮を表に出します。', lo: '落ち着いたペースで、感情の高ぶりは控えめです。' }
+    ] },
+  { id: 'A', ja: '協調性', en: 'Agreeableness', hi: '人の気持ちを大切にし、周りと調和しながら関わろうとします。',
+    mid: '協力することと、自分の考えを通すことを、場面で使い分けるバランス型です。',
+    lo: '自分の考えや事実を率直に優先し、ときに競争的・批判的に見えることがあります。',
+    facets: [
+      { id: 'com', ja: '思いやり', en: 'Compassion', hi: '人の気持ちに寄り添い、優しく接します。', lo: '感情よりも事実や論理を優先しがちです。' },
+      { id: 'res', ja: '敬意', en: 'Respectfulness', hi: '礼儀正しく、相手を尊重して接します。', lo: '遠慮が少なく、歯に衣着せない言い方をすることがあります。' },
+      { id: 'tru', ja: '信用', en: 'Trust', hi: '人の善意を信じやすく、寛大です。', lo: '慎重で、人の意図を疑ってかかることがあります。' }
+    ] },
+  { id: 'C', ja: '勤勉性', en: 'Conscientiousness', hi: '計画的で、整理や責任ある行動をきちんと続けられます。',
+    mid: 'きちんとする場面と、柔軟に進める場面を、状況で切り替えるバランス型です。',
+    lo: 'その場の状況に合わせて柔軟に動き、きっちり決めすぎないスタイルです。',
+    facets: [
+      { id: 'org', ja: '秩序', en: 'Organization', hi: '整理整頓が得意で、物事をきちんと揃えます。', lo: 'おおらかで、散らかりやあいまいさをあまり気にしません。' },
+      { id: 'pro', ja: '生産性', en: 'Productiveness', hi: '取りかかりが早く、最後までやり遂げます。', lo: 'マイペースで、取りかかりに時間がかかることがあります。' },
+      { id: 'rsp', ja: '責任感', en: 'Responsibility', hi: '約束を守り、周りから当てにされます。', lo: '状況に応じて、肩の力を抜いて動きます。' }
+    ] },
+  { id: 'N', ja: '否定的情動性', en: 'Negative Emotionality', hi: '不安や落ち込みなど、ネガティブな感情を感じやすく、気持ちの波に敏感です。',
+    mid: '感情の動きは、多くの人と同じくらいの範囲に収まっています。',
+    lo: 'ストレスのかかる場面でも気持ちが安定し、動じにくい傾向があります。',
+    facets: [
+      { id: 'anx', ja: '不安', en: 'Anxiety', hi: '心配や緊張を感じやすいです。', lo: '落ち着いていて、心配しすぎません。' },
+      { id: 'dep', ja: '抑うつ', en: 'Depression', hi: '気分が沈みやすい面があります。', lo: '前向きで、気持ちが安定しています。' },
+      { id: 'vol', ja: '情緒不安定性', en: 'Emotional volatility', hi: '気分の波が大きく、感情が動きやすいです。', lo: '感情が安定していて、簡単には取り乱しません。' }
+    ] },
+  { id: 'O', ja: '開放性', en: 'Open-Mindedness', hi: '芸術・知的な探究・新しい発想に強く惹かれ、想像力が豊かです。',
+    mid: '新しいものへの関心と、慣れたやり方への安心感を、ほどよく持っています。',
+    lo: '確かなものや実用的なもの、慣れ親しんだやり方を好む現実派です。',
+    facets: [
+      { id: 'aes', ja: '美的感性', en: 'Aesthetic sensitivity', hi: '芸術・音楽・文学・自然の美しさに強く惹かれます。', lo: '芸術には、あまり強い関心がありません。' },
+      { id: 'cur', ja: '知的好奇心', en: 'Intellectual curiosity', hi: '新しい知識や考え方を探究するのが好きです。', lo: '抽象的な議論より、具体的・実用的なことを好みます。' },
+      { id: 'cre', ja: '創造的想像力', en: 'Creative imagination', hi: '独創的で、新しいアイデアを思いつきます。', lo: '確立されたやり方や、決まった手順を好みます。' }
+    ] }
+];
+const FACET_BY_ID = {};
+DOMAINS.forEach(d => d.facets.forEach(f => { FACET_BY_ID[f.id] = f; f.domain = d.id; }));
+const DOM_BY_ID = Object.fromEntries(DOMAINS.map(d => [d.id, d]));
+
+const REFS = [
+  { id: 'all', label: '日本の成人全体(500名)' },
+  { id: 'u45', label: '44歳以下の成人' },
+  { id: 'o45', label: '45歳以上の成人' },
+  { id: 'f', label: '女性の成人(250名)' },
+  { id: 'm', label: '男性の成人(250名)' }
+];
+
+/* 画像書き出しは常にライトの配色 */
+const LIGHT = { E: '#E0A000', A: '#3B9A72', C: '#2F5FA8', N: '#C85C8A', O: '#7A66C8', paper: '#EDF0F4', ink: '#18212F', ink2: '#566174', line: '#D2D9E2', accent: '#223F74' };
+const SERIF = '"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif';
+const SANS = 'system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif';
+
+/* ---------- 採点(論文どおり: 逆転処理 6 − x のあと、項目の平均) ---------- */
+function score(answers) {
+  const v = answers.map((a, i) => ITEMS[i].r ? 6 - a : a);
+  const mean = arr => arr.reduce((s, x) => s + x, 0) / arr.length;
+  const out = {};
+  DOMAINS.forEach(d => {
+    out[d.id] = mean(ITEMS.map((it, i) => it.d === d.id ? v[i] : null).filter(x => x !== null));
+    d.facets.forEach(f => { out[f.id] = mean(ITEMS.map((it, i) => it.f === f.id ? v[i] : null).filter(x => x !== null)); });
+  });
+  return out;
+}
+function zOf(sc, ref, id) { const n = NORMS[ref][id]; return (sc[id] - n[0]) / n[1]; }
+function cdf(z) { // 標準正規分布の累積確率(Abramowitz-Stegun)
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+function level(z) {
+  if (z >= 1) return { w: '高い', k: 2 };
+  if (z >= 0.5) return { w: 'やや高い', k: 1 };
+  if (z > -0.5) return { w: '平均的', k: 0 };
+  if (z > -1) return { w: 'やや低い', k: -1 };
+  return { w: '低い', k: -2 };
+}
+function pctOf(z) { return Math.min(99, Math.max(1, Math.round(cdf(z) * 100))); }
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+/* ---------- 総評(得点から決まったルールで組み立てる) ----------
+   hd: 見出しに使う連体形の短い言い方 / tx: 本文(強み → 負担に感じやすい面、の順)。
+   良し悪しの断定を避け、「かもしれません」の調子にそろえる。 */
+const SUMTXT = {
+  E: { hi: { hd: '社交的で活動的な', tx: '人と過ごす時間や活動的な場面で力を発揮しやすく、周りを巻き込む明るさがあります。一方で、ひとりで静かに過ごす時間が長く続くと、物足りなく感じるかもしれません。' },
+       lo: { hd: '静かで落ち着いた', tx: '落ち着いた環境で、じっくり物事に向き合う力があります。一方で、にぎやかな場が続くと、疲れやすいかもしれません。' } },
+  A: { hi: { hd: '思いやり深い', tx: '相手の立場を考え、場をやわらげられる人です。一方で、自分の本音や要望を後回しにしがちなところがあるかもしれません。' },
+       lo: { hd: '率直で自分の軸がある', tx: '自分の考えを率直に伝え、必要なときには譲らずに判断できる人です。一方で、言い方が強く受け取られることがあるかもしれません。' } },
+  C: { hi: { hd: '計画的で責任感のある', tx: '計画を立てて、やると決めたことをきちんと進められる人です。一方で、予定外のことや、完璧にできない状況に負担を感じるかもしれません。' },
+       lo: { hd: '柔軟でマイペースな', tx: '状況に合わせて柔軟に動ける人です。一方で、締め切りや段取りは、カレンダーやリマインダーなどの仕組みに助けてもらうとやりやすいかもしれません。' } },
+  N: { hi: { hd: '感受性が豊かな', tx: '感情の動きに敏感で、人の変化や場の空気にもよく気づく人です。一方で、心配ごとや気分の波が負担になることがあるかもしれません。' },
+       lo: { hd: '気持ちが安定した', tx: 'ストレスのかかる場面でも気持ちを保ちやすく、落ち着いて対応できる人です。一方で、周りの人が感じている不安や緊張には、気づきにくいことがあるかもしれません。' } },
+  O: { hi: { hd: '好奇心と想像力が豊かな', tx: '新しい考えや芸術、アイデアに惹かれ、物事を自分なりに広げられる人です。一方で、決まった手順や繰り返しの作業には、退屈しやすいかもしれません。' },
+       lo: { hd: '現実的で堅実な', tx: '実際に役立つことや、確かめられたことを大切にする現実派です。一方で、新しいやり方に慣れるまでに、時間がかかることがあるかもしれません。' } }
+};
+const WORD = { 2: 'かなり高め', 1: 'やや高め', '-1': 'やや低め', '-2': 'かなり低め' };
+function summarize(sc, ref) {
+  const ds = DOMAINS.map(d => { const z = zOf(sc, ref, d.id); return { d, z, lv: level(z) }; });
+  const strong = ds.filter(x => x.lv.k !== 0).sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
+  const lead = strong.slice(0, 2), rest = strong.slice(2);
+  const avg = ds.filter(x => x.lv.k === 0);
+  const dir = x => x.z > 0 ? 'hi' : 'lo';
+  const hd = x => (Math.abs(x.lv.k) === 1 ? 'やや' : '') + SUMTXT[x.d.id][dir(x)].hd;
+  const headline = lead.length ? lead.map(hd).join('、') + 'タイプ' : 'どの特性も平均的な、バランス型';
+  const paras = [];
+  if (!lead.length) {
+    paras.push('5つの特性はどれも、比べる相手と近い水準です。突出した偏りがない分、場面や相手に合わせて振る舞いを切り替えやすい、バランス型といえます。');
+  } else {
+    lead.forEach(x => paras.push(`${x.d.ja}は、比べる相手より${WORD[x.lv.k]}です。${SUMTXT[x.d.id][dir(x)].tx}`));
+    const bits = [];
+    // 同じ水準のものは「協調性・勤勉性は、かなり高め」のようにまとめる
+    const groups = {};
+    rest.forEach(x => (groups[x.lv.k] = groups[x.lv.k] || []).push(x.d.ja));
+    Object.keys(groups).forEach(k => bits.push(`${groups[k].join('・')}は${WORD[k]}`));
+    if (avg.length) bits.push(`${avg.map(x => x.d.ja).join('・')}は平均的な水準`);
+    paras.push('ほかの特性では、' + bits.join('、') + 'です。');
+  }
+  const fs = [];
+  DOMAINS.forEach(d => d.facets.forEach(f => { const z = zOf(sc, ref, f.id); fs.push({ f, d, z }); }));
+  const topF = fs.filter(x => Math.abs(x.z) >= 1).sort((a, b) => Math.abs(b.z) - Math.abs(a.z)).slice(0, 2);
+  if (topF.length) {
+    const lab = x => `「${x.f.ja}」(${sc[x.f.id].toFixed(2)})`;
+    const dw = x => x.z > 0 ? '高め' : '低め';
+    let head;
+    if (topF.length === 2 && topF[0].d.id === topF[1].d.id) {          // 同じ領域の2側面
+      head = `${topF[0].d.ja}の${lab(topF[0])}`
+        + (dw(topF[0]) === dw(topF[1]) ? `と${lab(topF[1])}が${dw(topF[0])}` : `が${dw(topF[0])}、${lab(topF[1])}が${dw(topF[1])}`);
+    } else if (topF.length === 2 && dw(topF[0]) === dw(topF[1])) {      // 別領域で向きが同じ
+      head = `${topF[0].d.ja}の${lab(topF[0])}と${topF[1].d.ja}の${lab(topF[1])}が${dw(topF[0])}`;
+    } else {
+      head = topF.map(x => `${x.d.ja}の${lab(x)}が${dw(x)}`).join('、');
+    }
+    paras.push((lead.length ? '' : 'どの領域も平均的ですが、') + '側面では、' + head + 'なのが目立ちます。' + topF.map(x => x.z > 0 ? x.f.hi : x.f.lo).join(''));
+  }
+  return { headline, paras, lead };
+}
+
+/* ---------- 保存 ---------- */
+const KEY = 'bfi2j-v1';
+const DEFAULTS = () => ({ answers: Array(60).fill(null), pos: 0, result: null, ref: 'all' });
+function normalize(o) {
+  const d = DEFAULTS();
+  if (!o || typeof o !== 'object') return d;
+  const okAns = a => Array.isArray(a) && a.length === 60 && a.every(x => x === null || (Number.isInteger(x) && x >= 1 && x <= 5));
+  if (okAns(o.answers)) d.answers = o.answers.slice();
+  const firstEmpty = d.answers.indexOf(null);
+  d.pos = clamp(Number.isInteger(o.pos) ? o.pos : 0, 0, 59);
+  if (firstEmpty >= 0) d.pos = Math.min(d.pos, firstEmpty); else d.pos = 0;
+  if (o.result && okAns(o.result.answers) && !o.result.answers.includes(null) && typeof o.result.at === 'string' && !isNaN(Date.parse(o.result.at))) {
+    d.result = { at: o.result.at, answers: o.result.answers.slice() };
+  }
+  if (REFS.some(r => r.id === o.ref)) d.ref = o.ref;
+  return d;
+}
+function load() { try { return normalize(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return DEFAULTS(); } }
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('保存できませんでした(端末の保存領域を確認してください)'); } }
+const answeredCount = () => S.answers.filter(x => x !== null).length;
+
+/* ---------- DOM ヘルパー(文字は必ず textContent 経由) ---------- */
+function mk(ns, tag, props, kids) {
+  const el = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.setAttribute('class', v);
+    else if (k === 'style') el.style.cssText = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+const h = (tag, props, ...kids) => mk(null, tag, props, kids);
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, props, ...kids) => mk(SVGNS, tag, props, kids);
+
+let toastTimer;
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = h('div', { class: 'toast', role: 'status' }, msg);
+  document.body.append(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), 2600);
+}
+function ask(title, body, okLabel) {
+  return new Promise(resolve => {
+    const d = h('dialog', { class: 'sheet' });
+    const done = v => { try { d.close(); } catch (e) {} d.remove(); resolve(v); };
+    d.append(h('h3', {}, title), h('p', {}, body),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', type: 'button', onclick: () => done(false) }, 'やめる'),
+        h('button', { class: 'btn primary', type: 'button', onclick: () => done(true) }, okLabel)));
+    d.addEventListener('cancel', e => { e.preventDefault(); done(false); });
+    document.body.append(d);
+    d.showModal();
+  });
+}
+
+/* ---------- 分布の山(SVG) ---------- */
+const pdf = z => Math.exp(-z * z / 2);
+function bellPaths(w, hgt, z0, z1, zmin, zmax, topPad) {
+  const base = hgt - 4, H = hgt - 4 - topPad;
+  const X = z => (z - zmin) / (zmax - zmin) * w;
+  const Y = z => base - pdf(z) * H;
+  const pts = [];
+  for (let z = z0; z <= z1 + 1e-9; z += 0.1) pts.push([X(z), Y(z)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  const area = line + `L${X(z1).toFixed(1)} ${base}L${X(z0).toFixed(1)} ${base}Z`;
+  return { line, area, X, Y, base };
+}
+/* z: あなたの位置。axis=true で目盛りの文字を付ける */
+function bellSvg(z, domId, opts) {
+  const w = 320, hgt = (opts && opts.h) || 56, ZM = 3;
+  const full = bellPaths(w, hgt, -ZM, ZM, -ZM, ZM, 8);
+  const zc = clamp(z, -ZM, ZM);
+  const upto = bellPaths(w, hgt, -ZM, zc, -ZM, ZM, 8);
+  const x = full.X(zc), y = full.Y(zc);
+  return sv('svg', { class: 'bell', viewBox: `0 0 ${w} ${hgt}`, 'aria-hidden': 'true', style: `--c:var(--c-${domId})` },
+    sv('path', { class: 'all', d: full.area }),
+    sv('path', { class: 'upto', d: upto.area }),
+    sv('path', { class: 'edge', d: full.line }),
+    sv('line', { class: 'base', x1: 0, x2: w, y1: full.base, y2: full.base }),
+    sv('line', { class: 'mean', x1: full.X(0), x2: full.X(0), y1: 4, y2: full.base }),
+    sv('line', { class: 'you-line', x1: x, x2: x, y1: y, y2: full.base }),
+    sv('circle', { class: 'you-dot', cx: x, cy: y, r: 5 }));
+}
+/* ホームの飾り: 5つの山を重ねるリッジライン */
+function ridgeSvg() {
+  const w = 360, rowH = 34, top = 6, ph = 74;
+  const shape = [
+    { id: 'E', mu: 0.35, sg: 0.95 }, { id: 'A', mu: -0.45, sg: 0.8 }, { id: 'C', mu: 0.1, sg: 1.1 },
+    { id: 'N', mu: 0.6, sg: 1.0 }, { id: 'O', mu: -0.15, sg: 0.85 }
+  ];
+  const H = top + ph + 4 * rowH + 4;
+  const g = shape.map((s, i) => {
+    const base = top + ph + i * rowH;
+    const pts = [];
+    for (let z = -3.2; z <= 3.2 + 1e-9; z += 0.1) {
+      const x = (z + 3.2) / 6.4 * w;
+      pts.push([x, base - Math.exp(-Math.pow((z - s.mu) / s.sg, 2) / 2) * ph]);
+    }
+    const line = pts.map((p, k) => (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    return sv('g', { class: 'band', style: `--i:${i};--c:var(--c-${s.id})` },
+      sv('path', { class: 'fill', d: line + `L${w} ${H}L0 ${H}Z` }),
+      sv('path', { class: 'edge', d: line }));
+  });
+  return sv('svg', { class: 'ridge', viewBox: `0 0 ${w} ${H}`, 'aria-hidden': 'true' }, g);
+}
+
+/* ---------- 画面遷移 ---------- */
+const app = document.getElementById('app');
+let ui = { screen: 'home', dir: 'fwd', locked: false };
+let advTimer = null;
+function go(screen) {
+  clearTimeout(advTimer); ui.locked = false;
+  if (screen === 'about') ui.from = ui.screen; // 「もどる」の戻り先
+  ui.screen = screen; render(); window.scrollTo(0, 0);
+}
+function render() {
+  const y = window.scrollY, keep = ui.screen === 'result' && ui.keepScroll;
+  ui.keepScroll = false;
+  const view = ui.screen === 'quiz' ? quizView() : ui.screen === 'result' ? resultView() : ui.screen === 'about' ? aboutView() : homeView();
+  app.replaceChildren(view);
+  if (keep) window.scrollTo(0, y);
+  if (ui.screen === 'quiz') { const t = app.querySelector('.item'); if (t) t.focus({ preventScroll: true }); }
+}
+
+/* ---------- ホーム ---------- */
+function homeView() {
+  const n = answeredCount();
+  const cta = [];
+  if (n > 0) {
+    cta.push(h('button', { class: 'btn primary block', type: 'button', onclick: () => { ui.dir = 'fwd'; go('quiz'); } }, `続きから答える(${n} / 60)`));
+    cta.push(h('button', { class: 'btn block', type: 'button', onclick: async () => {
+      if (await ask('最初からやり直しますか', `ここまでの ${n} 問の回答は消えます。`, 'やり直す')) startFresh();
+    } }, '最初からやり直す'));
+  } else {
+    cta.push(h('button', { class: 'btn primary block', type: 'button', onclick: startFresh }, '診断をはじめる'));
+  }
+  if (S.result) cta.push(h('button', { class: 'btn block', type: 'button', onclick: () => go('result') }, '前回の結果を見る'));
+  return h('main', { class: 'home wrap' },
+    h('p', { class: 'mark' }, 'BFI-2-J'),
+    ridgeSvg(),
+    h('h1', {}, 'あなたの性格を、', h('br'), '60問で。'),
+    h('p', { class: 'lead' }, '日本語版 Big Five Inventory-2(BFI-2-J)を使った、ビッグファイブ(5つの性格特性)の診断です。'),
+    h('dl', { class: 'facts' },
+      h('div', {}, h('dt', {}, '所要時間'), h('dd', {}, '約10分。60問を5段階で答えます。')),
+      h('div', {}, h('dt', {}, '結果'), h('dd', {}, '5つの特性と、その中の15の側面。日本の成人500名のデータと比べて表示します。')),
+      h('div', {}, h('dt', {}, '回答の扱い'), h('dd', {}, 'この端末の中だけに保存します。サーバーには送りません。'))),
+    h('div', { class: 'cta' }, cta),
+    h('p', { class: 'fine' }, '自己評価にもとづく目安です。医療的な診断や、向き不向きの判定ではありません。'),
+    h('p', { class: 'fine' }, h('button', { class: 'textbtn', type: 'button', onclick: () => go('about') }, 'この診断について(出典・採点方法)')),
+    footer());
+}
+function footer() {
+  return h('footer', { class: 'foot' },
+    '項目: Yoshino, Shimotsukasa, Oshio ほか(2022)『日本語版 BFI-2』/ 原版: Soto & John(2017)。非営利・無料の個人向けツールです。');
+}
+function startFresh() {
+  S.answers = Array(60).fill(null); S.pos = 0; save();
+  ui.dir = 'fwd'; go('quiz');
+}
+
+/* ---------- 設問 ---------- */
+function quizView() {
+  const i = S.pos, it = ITEMS[i], cur = S.answers[i];
+  const back = h('button', { class: 'textbtn', type: 'button', onclick: i === 0 ? () => go('home') : () => step(-1) }, i === 0 ? '← ホーム' : '← 前の質問');
+  return h('main', { class: 'quiz wrap' },
+    h('div', { class: 'qbar' }, back,
+      h('span', { class: 'counter num', 'aria-live': 'polite' }, `${i + 1}`, h('small', {}, ' / 60'))),
+    h('div', { class: 'prog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 60, 'aria-valuenow': answeredCount(), 'aria-label': '回答の進み具合' },
+      h('i', { style: `width:${answeredCount() / 60 * 100}%` })),
+    h('div', { class: 'qbody ' + ui.dir },
+      h('p', { class: 'stem' }, i === 0 ? INSTRUCTION : 'あなたにどの程度あてはまりますか。'),
+      h('h2', { class: 'item', tabindex: '-1' }, it.t),
+      h('div', { class: 'opts', role: 'radiogroup', 'aria-label': '回答' },
+        SCALE.map((label, k) => h('button', {
+          class: 'opt', type: 'button', role: 'radio', 'aria-checked': cur === k + 1 ? 'true' : 'false',
+          onclick: () => choose(k + 1)
+        }, h('span', { class: 'n' }, k + 1), h('span', {}, label)))),
+      h('p', { class: 'autosave' }, '回答は自動で保存されます。途中でやめても続きから再開できます。')));
+}
+function choose(v) {
+  if (ui.screen !== 'quiz') return;
+  S.answers[S.pos] = v; save();
+  ui.dir = 'fwd';
+  const prev = app.querySelector('.qbody');
+  if (prev) { // 選択状態だけ即時に反映(全体は再描画しない)
+    prev.querySelectorAll('.opt').forEach((b, k) => b.setAttribute('aria-checked', k + 1 === v ? 'true' : 'false'));
+    const bar = app.querySelector('.prog i'); if (bar) bar.style.width = (answeredCount() / 60 * 100) + '%';
+  }
+  clearTimeout(advTimer);
+  ui.locked = true;
+  advTimer = setTimeout(() => { ui.locked = false; if (S.pos < 59) step(1); else finish(); }, 240);
+}
+function step(d) {
+  clearTimeout(advTimer); ui.locked = false;
+  S.pos = clamp(S.pos + d, 0, 59); save();
+  ui.dir = d > 0 ? 'fwd' : 'back';
+  render();
+}
+function finish() {
+  if (S.answers.includes(null)) { S.pos = S.answers.indexOf(null); save(); render(); return; }
+  S.result = { at: new Date().toISOString(), answers: S.answers.slice() };
+  S.answers = Array(60).fill(null); S.pos = 0; save();
+  go('result');
+}
+document.addEventListener('keydown', e => {
+  if (ui.screen !== 'quiz' || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
+  if (e.key >= '1' && e.key <= '5') { e.preventDefault(); choose(+e.key); }
+  else if ((e.key === 'ArrowLeft' || e.key === 'Backspace') && S.pos > 0) { e.preventDefault(); step(-1); }
+});
+
+/* ---------- 結果 ---------- */
+function resultView() {
+  const res = S.result;
+  if (!res) return homeView();
+  const sc = score(res.answers), ref = S.ref;
+  const when = new Date(res.at).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  const picker = h('div', { class: 'refpick' },
+    h('label', { for: 'refsel' }, '比べる相手'),
+    h('select', { id: 'refsel', onchange: e => { S.ref = e.target.value; save(); ui.keepScroll = true; render(); } },
+      REFS.map(r => h('option', { value: r.id, selected: r.id === ref }, r.label))));
+
+  const sm = summarize(sc, ref);
+  const sumNote = h('p', { class: 'sum-note' }, '5つの特性と15の側面の得点から、決まったルールで組み立てた文章です。タイプ分けや診断名ではなく、今回の自己評価の読み解きの一例として読んでください。');
+  const summary = h('section', { class: 'sum', 'aria-labelledby': 'sum-h' },
+    h('div', { class: 'sum-rule', 'aria-hidden': 'true' },
+      (sm.lead.length ? sm.lead : [null]).map(x => h('i', { style: x ? `background:var(--c-${x.d.id})` : '' }))),
+    h('h2', { id: 'sum-h' }, '総評'),
+    h('p', { class: 'sum-head' }, sm.headline),
+    h('p', { class: 'sum-p' }, sm.paras[0]),
+    sm.paras.length > 1
+      ? h('details', { class: 'sum-more', open: window.matchMedia('(min-width: 700px)').matches },
+          h('summary', {}, 'つづきを読む'),
+          sm.paras.slice(1).map(t => h('p', { class: 'sum-p' }, t)), sumNote)
+      : sumNote);
+
+  const overview = h('nav', { class: 'ov', 'aria-label': '5つの特性の一覧' },
+    DOMAINS.map(d => {
+      const z = zOf(sc, ref, d.id), lv = level(z);
+      return h('button', { class: 'ov-row', type: 'button', style: `--c:var(--c-${d.id})`,
+        onclick: () => document.getElementById('dom-' + d.id).scrollIntoView({ behavior: 'smooth', block: 'start' }) },
+        h('div', { class: 'ov-head' },
+          h('span', { class: 'ov-name' }, d.ja),
+          h('span', { class: 'ov-val num' }, h('b', {}, sc[d.id].toFixed(2)), '  ' + lv.w)),
+        bellSvg(z, d.id));
+    }));
+
+  const details = DOMAINS.map(d => domainSection(d, sc, ref));
+
+  return h('main', { class: 'res wrap res-wrap' },
+    h('div', { class: 'topbar' },
+      h('button', { class: 'textbtn', type: 'button', onclick: () => go('home') }, '← ホーム'),
+      h('button', { class: 'textbtn', type: 'button', onclick: () => go('about') }, '診断について')),
+    h('h1', {}, 'あなたの結果'),
+    h('p', { class: 'when' }, `${when} に回答`),
+    picker,
+    h('div', { class: 'layout' },
+      h('aside', { class: 'side' }, summary),
+      h('div', { class: 'main' }, overview, h('div', { class: 'details' }, details,
+        h('div', { class: 'acts' },
+          h('div', { class: 'row' },
+            h('button', { class: 'btn primary', type: 'button', onclick: () => saveImage(sc, ref) }, '画像で保存'),
+            h('button', { class: 'btn', type: 'button', onclick: () => copyText(sc, ref, when) }, '文章でコピー')),
+          h('button', { class: 'btn block', type: 'button', onclick: async () => {
+            if (await ask('もう一度診断しますか', '新しい回答が終わるまで、今の結果は残ります。終わると新しい結果に置き換わります。', '診断する')) startFresh();
+          } }, 'もう一度診断する')),
+        h('p', { class: 'fineprint' },
+          '山は、論文の日本人成人サンプル(2019年のオンライン調査)の平均と標準偏差から描いた目安です。濃い部分があなたより下の人の割合、点線が平均です。側面の横線は、薄い帯が平均±1標準偏差(多くの人が収まる範囲)、中央の縦線が平均、丸があなたの位置です。側面は4項目の平均なので、領域より誤差が大きめです。点数の高低に良し悪しはありません。'))),
+    ),
+    footer());
+}
+function domainSection(d, sc, ref) {
+  const z = zOf(sc, ref, d.id), lv = level(z), p = pctOf(z);
+  const text = lv.k >= 1 ? d.hi : lv.k <= -1 ? d.lo : d.mid;
+  return h('section', { class: 'dom', id: 'dom-' + d.id, style: `--c:var(--c-${d.id})`, 'aria-labelledby': 'h-' + d.id },
+    h('h2', { id: 'h-' + d.id }, d.ja, h('small', {}, d.en)),
+    h('div', { class: 'dom-score' },
+      h('span', { class: 'big' }, sc[d.id].toFixed(2)),
+      h('span', { class: 'lvl' }, lv.w)),
+    h('p', { class: 'pct' }, `比べる相手の平均は ${NORMS[ref][d.id][0].toFixed(2)}。あなたの得点は、相手の約${p}%より高い位置です。`),
+    h('div', { class: 'bellbox' }, bellSvg(z, d.id, { h: 92 }),
+      h('div', { class: 'axis' }, h('span', {}, '低い'), h('span', {}, '平均'), h('span', {}, '高い'))),
+    h('p', { class: 'about' }, text),
+    h('div', { class: 'facets' },
+      h('p', { class: 'facets-note' }, `${d.ja}の3つの側面`),
+      d.facets.map(f => facetRow(f, sc, ref))));
+}
+function facetRow(f, sc, ref) {
+  const z = zOf(sc, ref, f.id), lv = level(z);
+  const pos = clamp((z + 2.5) / 5, 0, 1) * 100;
+  const desc = lv.k >= 1 ? f.hi : lv.k <= -1 ? f.lo : '多くの人と同じくらいの水準です。';
+  return h('div', { class: 'fac' },
+    h('div', { class: 'fac-h' },
+      h('span', { class: 'fac-name' }, f.ja, h('small', {}, f.en)),
+      h('span', { class: 'fac-score num' }, sc[f.id].toFixed(2), h('span', { class: 'lvl' }, lv.w))),
+    h('div', { class: 'track', 'aria-hidden': 'true' },
+      h('span', { class: 'rng' }), h('span', { class: 'mid' }), h('span', { class: 'pin', style: `left:${pos}%` })),
+    h('p', {}, desc));
+}
+
+/* ---------- 書き出し ---------- */
+function summaryRows(sc, ref) {
+  return DOMAINS.map(d => ({ d, v: sc[d.id], z: zOf(sc, ref, d.id), lv: level(zOf(sc, ref, d.id)) }));
+}
+function copyText(sc, ref, when) {
+  const sm = summarize(sc, ref);
+  const lines = [`BFI-2-J の結果(${when})`, `比べる相手: ${REFS.find(r => r.id === ref).label}`, '', `総評: ${sm.headline}`, ...sm.paras, ''];
+  DOMAINS.forEach(d => {
+    lines.push(`${d.ja} ${sc[d.id].toFixed(2)}(${level(zOf(sc, ref, d.id)).w})`);
+    d.facets.forEach(f => lines.push(`  ${f.ja} ${sc[f.id].toFixed(2)}(${level(zOf(sc, ref, f.id)).w})`));
+  });
+  lines.push('', '各得点は1〜5の平均です。');
+  const txt = lines.join('\n');
+  const fallback = () => {
+    const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = txt; document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); toast(ok ? 'コピーしました' : 'コピーできませんでした');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('コピーしました'), fallback);
+  else fallback();
+}
+/* 日本語の折り返し。行頭に閉じ記号(。、」)など)が来ない / 行末に開き括弧が残らない /
+   「4.50」のような英数字の連なりを途中で切らない */
+function wrapLines(c, text, maxW) {
+  const closers = '。、，．」』）)】！？,.';
+  const openers = '「『（(【';
+  const isWord = s => /[0-9A-Za-z.]/.test(s);
+  const lines = []; let cur = '';
+  for (const ch of text) {
+    cur += ch;
+    if (c.measureText(cur).width > maxW) {
+      if (closers.includes(ch) && !isWord(ch)) { lines.push(cur); cur = ''; continue; }
+      let cut = cur.length - ch.length;                  // 今の行に残す長さ
+      while (cut > 0 && (openers.includes(cur[cut - 1]) || (isWord(ch) && isWord(cur[cut - 1])))) cut--;
+      if (cut === 0) cut = cur.length - ch.length;       // 1語が行より長いときは、そのまま切る
+      lines.push(cur.slice(0, cut)); cur = cur.slice(cut);
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+/* 保存画像: 1920×1080 固定(16:9)。左 = 総評、右 = 5特性の山(PC画面の2カラムと同じ並び)。
+   総評の長さは結果ごとに違うので、決まった高さに収まる最大の文字サイズを探して描く。 */
+const CARD_W = 1920, CARD_H = 1080;
+function drawCard(sc, ref) {
+  const W = CARD_W, H = CARD_H, M = 72, LW = 840, RX = M + LW + 72, RW = W - M - RX, rowH = 192;
+  const sm = summarize(sc, ref);
+  const probe = document.createElement('canvas').getContext('2d');
+  // 見出し: 左の幅に収まるまで小さくする
+  let fz = 40; probe.font = `700 ${fz}px ${SERIF}`;
+  while (probe.measureText(sm.headline).width > LW && fz > 22) { fz -= 2; probe.font = `700 ${fz}px ${SERIF}`; }
+  // 本文: 高さに収まる最大の文字サイズ
+  const yHead = 322, yBody0 = yHead + 54, yLimit = H - 112;
+  let lay;
+  for (let body = 30; body >= 16; body--) {
+    probe.font = `400 ${body}px ${SANS}`;
+    const LH = Math.round(body * 1.65), PGAP = Math.round(body * 0.55);
+    const lines = sm.paras.map(t => wrapLines(probe, t, LW));
+    const used = lines.reduce((s, ls) => s + ls.length * LH + PGAP, 0);
+    lay = { body, LH, PGAP, lines };
+    if (yBody0 + used <= yLimit) break;
+  }
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  c.fillStyle = LIGHT.paper; c.fillRect(0, 0, W, H);
+  c.textBaseline = 'alphabetic';
+  // ---- 左: 総評 ----
+  c.fillStyle = LIGHT.ink; c.font = `700 56px ${SERIF}`; c.fillText('性格診断 BFI-2-J', M, 120);
+  c.fillStyle = LIGHT.ink2; c.font = `400 26px ${SANS}`;
+  c.fillText(`比べる相手: ${REFS.find(r => r.id === ref).label}`, M, 166);
+  (sm.lead.length ? sm.lead.map(x => LIGHT[x.d.id]) : [LIGHT.ink2]).forEach((col, i) => { c.fillStyle = col; c.fillRect(M + i * 92, 208, 84, 8); });
+  c.fillStyle = LIGHT.ink2; c.font = `700 26px ${SANS}`; c.fillText('総評', M, 266);
+  c.fillStyle = LIGHT.ink; c.font = `700 ${fz}px ${SERIF}`; c.fillText(sm.headline, M, yHead);
+  c.font = `400 ${lay.body}px ${SANS}`;
+  let ty = yBody0;
+  lay.lines.forEach(ls => { ls.forEach(l => { c.fillText(l, M, ty); ty += lay.LH; }); ty += lay.PGAP; });
+  c.fillStyle = LIGHT.ink2; c.font = `400 22px ${SANS}`;
+  c.fillText('得点は1〜5の平均。山は日本の成人500名(Yoshino ほか, 2022)の分布の目安です。', M, H - 72);
+  c.fillText('総評は、得点から決まったルールで自動生成した文章です。診断名ではありません。', M, H - 40);
+  // ---- 区切り線 ----
+  c.fillStyle = LIGHT.line; c.fillRect(M + LW + 35, 56, 2, H - 112);
+  // ---- 右: 5特性の山 ----
+  summaryRows(sc, ref).forEach((r, i) => {
+    const y0 = 56 + i * rowH, col = LIGHT[r.d.id];
+    c.fillStyle = LIGHT.line; c.fillRect(RX, y0, RW, 2);
+    c.fillStyle = col; c.beginPath(); c.arc(RX + 14, y0 + 50, 12, 0, 7); c.fill();
+    c.fillStyle = LIGHT.ink; c.font = `700 40px ${SERIF}`; c.fillText(r.d.ja, RX + 40, y0 + 64);
+    c.textAlign = 'right'; c.font = `700 40px ${SANS}`; c.fillText(r.v.toFixed(2), RX + RW - 150, y0 + 64);
+    c.fillStyle = LIGHT.ink2; c.font = `500 30px ${SANS}`; c.fillText(r.lv.w, RX + RW, y0 + 64); c.textAlign = 'left';
+    // 山
+    const bx = RX, bw = RW, by = y0 + rowH - 20, bh = 84, ZM = 3;
+    const X = z => bx + (z + ZM) / (2 * ZM) * bw, Y = z => by - pdf(z) * bh;
+    const path = (z1) => { c.beginPath(); c.moveTo(X(-ZM), by); for (let z = -ZM; z <= z1 + 1e-9; z += 0.05) c.lineTo(X(z), Y(z)); c.lineTo(X(z1), by); c.closePath(); };
+    const zc = clamp(r.z, -ZM, ZM);
+    c.globalAlpha = .16; c.fillStyle = col; path(ZM); c.fill();
+    c.globalAlpha = .5; path(zc); c.fill(); c.globalAlpha = 1;
+    c.strokeStyle = col; c.lineWidth = 3; c.beginPath();
+    for (let z = -ZM; z <= ZM + 1e-9; z += 0.05) (z === -ZM ? c.moveTo(X(z), Y(z)) : c.lineTo(X(z), Y(z))); c.stroke();
+    c.strokeStyle = LIGHT.ink; c.lineWidth = 3.5; c.beginPath(); c.moveTo(X(zc), Y(zc)); c.lineTo(X(zc), by); c.stroke();
+    c.fillStyle = LIGHT.ink; c.strokeStyle = LIGHT.paper; c.lineWidth = 4; c.beginPath(); c.arc(X(zc), Y(zc), 10, 0, 7); c.fill(); c.stroke();
+    c.strokeStyle = LIGHT.line; c.lineWidth = 2; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + bw, by); c.stroke();
+  });
+  return cv;
+}
+function saveImage(sc, ref) {
+  const cv = drawCard(sc, ref);
+  cv.toBlob(async blob => {
+    if (!blob) { toast('画像を作れませんでした'); return; }
+    const file = new File([blob], 'bfi2j-result.png', { type: 'image/png' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'BFI-2-J の結果' }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: 'bfi2j-result.png' }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000); toast('画像を保存しました');
+  }, 'image/png');
+}
+
+/* ---------- この診断について ---------- */
+function aboutView() {
+  const rows = DOMAINS.map(d => {
+    const n = NORMS.all[d.id];
+    return h('tr', {}, h('td', {}, d.ja), h('td', {}, n[0].toFixed(2)), h('td', {}, n[1].toFixed(2)));
+  });
+  return h('main', { class: 'doc wrap' },
+    h('div', { class: 'topbar' }, h('button', { class: 'textbtn', type: 'button', onclick: () => go(S.result && ui.from === 'result' ? 'result' : 'home') }, '← もどる')),
+    h('h1', {}, 'この診断について'),
+    h('h2', {}, '何を測っているか'),
+    h('p', {}, 'ビッグファイブは、性格を「外向性・協調性・勤勉性・否定的情動性・開放性」の5つの特性で表す、心理学でもっともよく使われる枠組みです。BFI-2 は、それぞれの特性を3つの側面に分け、全部で15の側面を測ります。'),
+    h('p', {}, '日本語版(BFI-2-J)は、Yoshino ら(2022)が日本人の大学生487名と成人500名で信頼性と妥当性を検証しています。'),
+    h('h2', {}, '採点のしかた'),
+    h('ul', {},
+      h('li', {}, '回答は1〜5点です。逆転項目(60問のうち30問)は 6 から引いた値にします。'),
+      h('li', {}, '領域の得点は12項目、側面の得点は4項目の平均です(論文の採点方法と同じです)。'),
+      h('li', {}, '「比べる相手」との差は、平均と標準偏差から求めた位置です。±0.5標準偏差以内を「平均的」、0.5〜1を「やや」、1以上を「高い・低い」と表示します。'),
+      h('li', {}, '総評は、5つの特性のうち比べる相手から最も離れた2つと、目立つ側面(1標準偏差以上)をもとに、決まったルールで自動的に組み立てた文章です。個々の結果を人が読んで書いたものではありません。')),
+    h('h2', {}, '比べる相手のデータ'),
+    h('p', {}, '論文の成人サンプルは、2019年4月にオンライン調査会社を通じて集めた500名(男女各250名、20〜60代が各100名、平均44.9歳)です。年齢別は44歳以下と45歳以上、性別は女性と男性の平均・標準偏差が論文に載っています。'),
+    h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '特性'), h('th', {}, '平均'), h('th', {}, '標準偏差'))), h('tbody', {}, rows)),
+    h('p', {}, '分布は正規分布と仮定して描いています。論文が示すのは平均と標準偏差だけなので、「約○%より高い」は目安です。'),
+    h('h2', {}, '注意してほしいこと'),
+    h('ul', {},
+      h('li', {}, '自己評価です。そのときの気分や状況、自分をどう見ているかに影響されます。'),
+      h('li', {}, '医療的な診断や、採用・適性の判定には使えません。点数の高低に良し悪しはありません。'),
+      h('li', {}, '側面の得点は4項目の平均で、領域より誤差が大きめです。とくに「信用」と「知的好奇心」は、論文でも内的一貫性が低めでした(α < .60)。'),
+      h('li', {}, '比べる相手はオンライン調査の回答者です。日本人全体を代表しているとは限りません。')),
+    h('h2', {}, 'データの扱い'),
+    h('p', {}, '回答と結果は、この端末のブラウザ(localStorage)にだけ保存します。サーバーへの送信も、外部の読み込みもありません。ブラウザのデータを消すと、回答も結果も消えます。'),
+    h('h2', {}, '出典'),
+    h('p', { class: 'cite' }, 'Yoshino, S., Shimotsukasa, T., Oshio, A., Hashimoto, Y., Ueno, Y., Mieda, T., Migiwa, I., Sato, T., Kawamoto, S., Soto, C. J., & John, O. P. (2022). A validation of the Japanese adaptation of the Big Five Inventory-2 (BFI-2-J). Frontiers in Psychology, 13, 924351. https://doi.org/10.3389/fpsyg.2022.924351'),
+    h('p', { class: 'cite' }, 'Soto, C. J., & John, O. P. (2017). The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power. Journal of Personality and Social Psychology, 113(1), 117–143.'),
+    h('p', { class: 'cite' }, '日本語版の項目と採点方法: 大塩研究室(早稲田大学)「日本語版 Big Five Inventory-2(BFI-2-J)」'),
+    h('p', {}, 'この画面の説明文(各特性・側面の文章)は、論文の記述をもとにこのアプリの作者が書いたものです。'));
+}
+
+/* ---------- 起動 ---------- */
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(() => {});
+render();
+</script>
+</body>
+</html>
