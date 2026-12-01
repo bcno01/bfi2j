@@ -1018,7 +1018,9 @@ function saveImage(sc, ref) {
   const cv = drawCard(sc, ref);
   cv.toBlob(async blob => {
     if (!blob) { toast('画像を作れませんでした'); return; }
-    const day = (S.result ? S.result.at : new Date().toISOString()).slice(0, 10).replace(/-/g, '');
+    // 回答日は端末のローカル日付で(toISOString() は UTC なので、日本時間の午前0〜9時は前日になってしまう)
+    const dt = new Date(S.result ? S.result.at : Date.now());
+    const day = `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`;
     const name = `bfi2j-result-${day}.png`;
     const file = new File([blob], name, { type: 'image/png' });
     // 共有シートは、指で操作する端末(iPhone・iPad・スマホ)だけ。PC は共有シートを出さず、そのままダウンロードする。
