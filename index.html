@@ -138,7 +138,9 @@ button { cursor: pointer; }
 .ov-name::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .ov-val { font-size: .875rem; color: var(--ink2); }
 .ov-val b { color: var(--ink); font-size: 1rem; }
-.bell { display: block; width: 100%; height: auto; overflow: visible; color: var(--ink); }
+.bell { display: block; width: 100%; max-width: 520px; height: auto; overflow: visible; color: var(--ink); }
+.bell text { font-family: var(--sans); fill: var(--ink2); font-size: 11px; }
+.bell .t1 { fill: var(--ink); font-size: 12px; font-weight: 700; }
 .bell .base { stroke: var(--line); stroke-width: 1; }
 .bell .all { fill: var(--c); opacity: .16; }
 .bell .upto { fill: var(--c); opacity: .5; }
@@ -146,7 +148,6 @@ button { cursor: pointer; }
 .bell .mean { stroke: var(--ink2); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
 .bell .you-line { stroke: var(--ink); stroke-width: 1.8; }
 .bell .you-dot { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
-.axis { display: flex; justify-content: space-between; font-size: .6875rem; color: var(--ink2); margin-top: 2px; }
 
 .dom { margin-top: 44px; scroll-margin-top: 12px; }
 .dom::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--c); margin-bottom: 14px; }
@@ -156,7 +157,7 @@ button { cursor: pointer; }
 .dom-score .big { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .lvl { display: inline-block; padding: 1px 12px; border-radius: 999px; font-size: .875rem; font-weight: 700; background: color-mix(in srgb, var(--c) 20%, var(--surface)); }
 .dom p.pct { margin-top: 6px; font-size: .875rem; color: var(--ink2); }
-.dom .bellbox { margin-top: 16px; }
+.dom .bellbox { margin-top: 2px; }
 .dom .about { margin-top: 14px; max-width: 36em; }
 .facets { margin-top: 18px; }
 .facets-note { font-size: .8125rem; color: var(--ink2); margin-bottom: 4px; }
@@ -186,6 +187,50 @@ button { cursor: pointer; }
   .side .sum-head { font-size: 1.5rem; }
   .ov { margin-top: 8px; }
 }
+
+/* ---- MBTI でいうと? ---- */
+.mbti { margin-top: 56px; scroll-margin-top: 12px; }
+.mbti::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--ink); margin-bottom: 14px; }
+.mbti h2 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.3; }
+.mbti h2 small { font-family: var(--sans); font-size: .8125rem; font-weight: 500; color: var(--ink2); margin-left: .6em; }
+.mbti h3 { font-family: var(--serif); font-size: 1.15rem; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mb-lead { margin-top: 10px; color: var(--ink2); font-size: .9375rem; max-width: 36em; }
+.mb-type { display: flex; gap: 6px; margin-top: 20px; }
+.mb-type b { font-family: var(--serif); font-size: 3.2rem; line-height: 1; width: 1.1em; text-align: center; }
+.mb-type b.u { color: var(--ink2); opacity: .45; }
+.mb-cap { margin-top: 8px; font-size: .8125rem; color: var(--ink2); }
+.mb-ax { padding: 16px 0 12px; border-top: 1px solid var(--line); margin-top: 16px; }
+.mb-ax + .mb-ax { margin-top: 0; }
+.mb-ends { display: flex; justify-content: space-between; font-size: .875rem; color: var(--ink2); }
+.mb-ends b { font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
+.mb-ax .track { margin: 8px 0 8px; }
+.mb-ax-t { font-size: .875rem; color: var(--ink2); }
+.mb-ax-t b { color: var(--ink); }
+.mb-rel { display: block; font-size: .75rem; }
+.mb-pick { margin-top: 14px; display: grid; gap: 8px; max-width: 420px; }
+.mb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mb-opt { min-height: 46px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 500; }
+.mb-opt b { font-family: var(--serif); font-size: 1.15rem; }
+.mb-opt[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--surface)); font-weight: 700; }
+@media (hover: hover) { .mb-opt:hover { border-color: var(--accent); } }
+.mb-cmp { margin-top: 20px; }
+.mb-sum { font-weight: 700; }
+.mb-row { display: flex; gap: 12px; align-items: baseline; margin-top: 12px; }
+.mb-row p { font-size: .9375rem; max-width: 36em; }
+.mb-bd { flex: none; min-width: 3.6em; padding: 1px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; text-align: center; background: var(--line); }
+.mb-bd.match { background: color-mix(in srgb, var(--c-A) 24%, var(--surface)); }
+.mb-bd.gap { background: color-mix(in srgb, var(--c-E) 30%, var(--surface)); }
+.mb-more { margin-top: 28px; }
+.mb-more summary, .mb-home summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--accent); }
+.mb-words { margin-top: 6px; }
+.mb-words > div { padding: 12px 0; border-top: 1px solid var(--line); }
+.mb-w-h { font-size: .9375rem; }
+.mb-w-h b { font-family: var(--serif); font-size: 1.05rem; }
+.mb-words p + p { margin-top: 4px; font-size: .9375rem; color: var(--ink2); max-width: 36em; }
+.mb-words .mb-w-n { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .875rem; color: var(--ink2); }
+.mb-note { margin-top: 24px; font-size: .8125rem; color: var(--ink2); max-width: 38em; }
+.mb-home { margin-top: 20px; }
+.mb-home .mb-pick { margin-top: 10px; }
 
 /* ---- 説明ページ ---- */
 .doc { padding-top: 14px; padding-bottom: 56px; }
@@ -437,8 +482,9 @@ function summarize(sc, ref) {
 }
 
 /* ---------- 保存 ---------- */
+const MBTI_PAIRS = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];   // 並びは E/I, S/N, T/F, J/P
 const KEY = 'bfi2j-v1';
-const DEFAULTS = () => ({ answers: Array(60).fill(null), pos: 0, result: null, ref: 'all' });
+const DEFAULTS = () => ({ answers: Array(60).fill(null), pos: 0, result: null, ref: 'all', mbti: [null, null, null, null] });
 function normalize(o) {
   const d = DEFAULTS();
   if (!o || typeof o !== 'object') return d;
@@ -451,6 +497,7 @@ function normalize(o) {
     d.result = { at: o.result.at, answers: o.result.answers.slice() };
   }
   if (REFS.some(r => r.id === o.ref)) d.ref = o.ref;
+  if (Array.isArray(o.mbti) && o.mbti.length === 4) d.mbti = o.mbti.map((v, i) => MBTI_PAIRS[i].includes(v) ? v : null);
   return d;
 }
 function load() { try { return normalize(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return DEFAULTS(); } }
@@ -502,31 +549,41 @@ function ask(title, body, okLabel) {
 
 /* ---------- 分布の山(SVG) ---------- */
 const pdf = z => Math.exp(-z * z / 2);
-function bellPaths(w, hgt, z0, z1, zmin, zmax, topPad) {
-  const base = hgt - 4, H = hgt - 4 - topPad;
-  const X = z => (z - zmin) / (zmax - zmin) * w;
-  const Y = z => base - pdf(z) * H;
-  const pts = [];
-  for (let z = z0; z <= z1 + 1e-9; z += 0.1) pts.push([X(z), Y(z)]);
-  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
-  const area = line + `L${X(z1).toFixed(1)} ${base}L${X(z0).toFixed(1)} ${base}Z`;
-  return { line, area, X, Y, base };
-}
-/* z: あなたの位置。axis=true で目盛りの文字を付ける */
-function bellSvg(z, domId, opts) {
-  const w = 320, hgt = (opts && opts.h) || 56, ZM = 3;
-  const full = bellPaths(w, hgt, -ZM, ZM, -ZM, ZM, 8);
-  const zc = clamp(z, -ZM, ZM);
-  const upto = bellPaths(w, hgt, -ZM, zc, -ZM, ZM, 8);
-  const x = full.X(zc), y = full.Y(zc);
-  return sv('svg', { class: 'bell', viewBox: `0 0 ${w} ${hgt}`, 'aria-hidden': 'true', style: `--c:var(--c-${domId})` },
-    sv('path', { class: 'all', d: full.area }),
-    sv('path', { class: 'upto', d: upto.area }),
-    sv('path', { class: 'edge', d: full.line }),
-    sv('line', { class: 'base', x1: 0, x2: w, y1: full.base, y2: full.base }),
-    sv('line', { class: 'mean', x1: full.X(0), x2: full.X(0), y1: 4, y2: full.base }),
-    sv('line', { class: 'you-line', x1: x, x2: x, y1: y, y2: full.base }),
-    sv('circle', { class: 'you-dot', cx: x, cy: y, r: 5 }));
+/* 上位・下位の言い方(50%以上は「上位」、未満は「下位」) */
+function rankText(z) { const p = pctOf(z); return p >= 50 ? `上位 約${100 - p}%` : `下位 約${p}%`; }
+/* 分布の山。横軸は1〜5点で、山の中心が比べる相手の平均(点線)。丸があなたの点数。
+   mode: 'compact' = 一覧用 / 'full' = 詳細用(平均の値も出す) */
+function bellSvg(sc, ref, id, domId, mode) {
+  const full = mode === 'full';
+  const w = 320, hgt = full ? 170 : 104, top = 38, bottom = full ? 40 : 22;
+  const base = hgt - bottom, H = base - top;
+  const [mean, sd] = NORMS[ref][id], v = sc[id], z = (v - mean) / sd;
+  const X = s => 12 + (s - 1) / 4 * (w - 24);
+  const Y = s => base - pdf((s - mean) / sd) * H;
+  const vc = clamp(v, 1, 5), xm = X(vc), ym = Y(vc);
+  const pts = []; for (let s = 1; s <= 5 + 1e-9; s += 0.05) pts.push([X(s), Y(s)]);
+  const path = a => a.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  const line = path(pts), left = pts.filter(p => p[0] <= xm);
+  // ラベルは山の線に重ならない側へ出す(平均より高ければ右、低ければ左。真ん中付近は山の真上)。端で切れないよう寄せる
+  let anchor = 'middle', tx = xm;
+  if (z > 0.5) { anchor = 'start'; tx = Math.min(xm + 10, w - 74); }
+  else if (z < -0.5) { anchor = 'end'; tx = Math.max(xm - 10, 74); }
+  const rank = rankText(z);
+  const kids = [
+    sv('path', { class: 'all', d: line + `L${X(5).toFixed(1)} ${base}L${X(1).toFixed(1)} ${base}Z` }),
+    sv('path', { class: 'upto', d: path(left) + `L${xm.toFixed(1)} ${base}L${X(1).toFixed(1)} ${base}Z` }),
+    sv('path', { class: 'edge', d: line }),
+    sv('line', { class: 'base', x1: 0, x2: w, y1: base, y2: base }),
+    sv('line', { class: 'mean', x1: X(mean), x2: X(mean), y1: base - H, y2: base }),
+    sv('line', { class: 'you-line', x1: xm, x2: xm, y1: ym, y2: base }),
+    sv('circle', { class: 'you-dot', cx: xm, cy: ym, r: 5 }),
+    sv('text', { class: 't1', x: tx, y: ym - 22, 'text-anchor': anchor }, `あなた ${v.toFixed(2)}`),
+    sv('text', { class: 't2', x: tx, y: ym - 9, 'text-anchor': anchor }, rank)
+  ];
+  for (let s = 1; s <= 5; s++) kids.push(sv('text', { class: 't2', x: X(s), y: base + 14, 'text-anchor': 'middle' }, String(s)));
+  if (full) kids.push(sv('text', { class: 't2', x: X(mean), y: base + 31, 'text-anchor': 'middle' }, `平均 ${mean.toFixed(2)}`));
+  return sv('svg', { class: 'bell ' + mode, viewBox: `0 0 ${w} ${hgt}`, role: 'img',
+    'aria-label': `あなたの得点 ${v.toFixed(2)}、${rank}(比べる相手の平均 ${mean.toFixed(2)})`, style: `--c:var(--c-${domId})` }, kids);
 }
 /* ホームの飾り: 5つの山を重ねるリッジライン */
 function ridgeSvg() {
@@ -561,7 +618,7 @@ function go(screen) {
   ui.screen = screen; render(); window.scrollTo(0, 0);
 }
 function render() {
-  const y = window.scrollY, keep = ui.screen === 'result' && ui.keepScroll;
+  const y = window.scrollY, keep = (ui.screen === 'result' || ui.screen === 'home') && ui.keepScroll;
   ui.keepScroll = false;
   const view = ui.screen === 'quiz' ? quizView() : ui.screen === 'result' ? resultView() : ui.screen === 'about' ? aboutView() : homeView();
   app.replaceChildren(view);
@@ -592,6 +649,10 @@ function homeView() {
       h('div', {}, h('dt', {}, '結果'), h('dd', {}, '5つの特性と、その中の15の側面。日本の成人500名のデータと比べて表示します。')),
       h('div', {}, h('dt', {}, '回答の扱い'), h('dd', {}, 'この端末の中だけに保存します。サーバーには送りません。'))),
     h('div', { class: 'cta' }, cta),
+    h('details', { class: 'mb-home', open: ui.mbHome, ontoggle: e => { ui.mbHome = e.target.open; } },
+      h('summary', {}, '測定済みの MBTI を入力する(任意)'),
+      h('p', { class: 'fine' }, 'すでに MBTI を測定したことがあれば、入れておくと、結果の最後でビッグファイブの結果と比べられます。わかる軸だけで大丈夫です。'),
+      mbtiPicker(() => { ui.keepScroll = true; render(); })),
     h('p', { class: 'fine' }, '自己評価にもとづく目安です。医療的な診断や、向き不向きの判定ではありません。'),
     h('p', { class: 'fine' }, h('button', { class: 'textbtn', type: 'button', onclick: () => go('about') }, 'この診断について(出典・採点方法)')),
     footer());
@@ -655,6 +716,98 @@ document.addEventListener('keydown', e => {
   else if ((e.key === 'ArrowLeft' || e.key === 'Backspace') && S.pos > 0) { e.preventDefault(); step(-1); }
 });
 
+/* ---------- MBTI でいうと?(ビッグファイブからの目安) ----------
+   先行研究(McCrae & Costa, 1989 など)で、MBTI の4軸とビッグファイブの4特性の対応が報告されている:
+   E/I = 外向性、S/N = 開放性、T/F = 協調性、J/P = 勤勉性(相関はおおよそ E/I・S/N が 0.7 前後、T/F・J/P が 0.4〜0.5 前後)。
+   否定的情動性にあたる軸は MBTI に無い。型ごとの基準値は持たないので、「目安」としてだけ使う。
+   平均的な軸(±0.5 SD 以内)は「?」にして、二択に決めつけない。 */
+const MBTI_AXES = [
+  { id: 'EI', dom: 'E', pair: MBTI_PAIRS[0], hiL: 'E', jp: { E: '外向', I: '内向' }, rel: '高め' },
+  { id: 'SN', dom: 'O', pair: MBTI_PAIRS[1], hiL: 'N', jp: { S: '感覚', N: '直観' }, rel: '高め' },
+  { id: 'TF', dom: 'A', pair: MBTI_PAIRS[2], hiL: 'F', jp: { T: '思考', F: '感情' }, rel: '中くらい' },
+  { id: 'JP', dom: 'C', pair: MBTI_PAIRS[3], hiL: 'J', jp: { J: '判断', P: '知覚' }, rel: '中くらい' }
+];
+const ADJ = { 2: '高め', 1: 'やや高め', 0: '平均的', '-1': 'やや低め', '-2': '低め' };
+const strongWord = k => Math.abs(k) >= 2 ? 'はっきり' : Math.abs(k) === 1 ? 'やや' : '';
+function mbtiEstimate(sc, ref) {
+  return MBTI_AXES.map(a => {
+    const z = zOf(sc, ref, a.dom), lv = level(z), lo = a.pair.find(x => x !== a.hiL);
+    return { a, z, lv, lo, letter: lv.k === 0 ? null : (z > 0 ? a.hiL : lo) };
+  });
+}
+const mbtiString = est => est.map(e => e.letter || '?').join('');   // 並びは E/I, S/N, T/F, J/P
+/* 測定済みの MBTI の文字(mine)と、推定との違い。違うときは、その軸の3つの側面から手がかりを探す */
+function mbtiGap(e, mine, sc, ref) {
+  const a = e.a, d = DOM_BY_ID[a.dom];
+  if (e.lv.k === 0) return { kind: 'mid', text: `${d.ja}は平均的で、どちらとも言えない範囲です。「${mine}」でも不自然ではありません。` };
+  if (e.letter === mine) return { kind: 'match', text: `${d.ja}が${ADJ[e.lv.k]}で、「${mine}」と合っています。` };
+  const sign = mine === a.hiL ? 1 : -1;
+  const fs = d.facets.map(f => { const z = zOf(sc, ref, f.id); return { f, z, k: level(z).k }; }).sort((x, y) => (y.z - x.z) * sign);
+  const best = fs[0];
+  let t = `あなたの MBTI は「${mine}」ですが、${d.ja}は${ADJ[e.lv.k]}で、推定は「${e.letter}」寄りです。`;
+  t += best.z * sign >= 0.3
+    ? `${best.f.ja}が${ADJ[best.k]}なことが、「${mine}」という結果に表れているのかもしれません。`
+    : `3つの側面にも、「${mine}」につながる手がかりは見当たりませんでした。`;
+  t += '二つの診断は質問も測り方も違うので、食い違うことは珍しくありません。';
+  if (Math.abs(e.z) < 1) t += 'MBTI は二択なので、中間に近い人ほど結果が揺れやすい点にも注意してください。';
+  return { kind: 'gap', text: t };
+}
+/* 4軸の選択ボタン(わかる軸だけでよい。同じ文字をもう一度押すと選択を外す) */
+function mbtiPicker(onChange) {
+  return h('div', { class: 'mb-pick' }, MBTI_AXES.map((a, i) =>
+    h('div', { class: 'mb-pair', role: 'group', 'aria-label': `${a.pair[0]}か${a.pair[1]}か` },
+      a.pair.map(L => h('button', { class: 'mb-opt', type: 'button', 'aria-pressed': S.mbti[i] === L ? 'true' : 'false',
+        onclick: () => { S.mbti[i] = S.mbti[i] === L ? null : L; save(); onChange(); } }, h('b', {}, L), ' ' + a.jp[L])))));
+}
+function mbtiAxisRow(e, sc) {
+  const a = e.a, d = DOM_BY_ID[a.dom], pos = clamp((e.z + 2.5) / 5, 0, 1) * 100;
+  const side = e.letter ? `${strongWord(e.lv.k)}${e.letter} 寄り` : 'どちらとも言えない';
+  return h('div', { class: 'mb-ax', style: `--c:var(--c-${a.dom})` },
+    h('div', { class: 'mb-ends' }, h('span', {}, h('b', {}, e.lo), ' ' + a.jp[e.lo]), h('span', {}, h('b', {}, a.hiL), ' ' + a.jp[a.hiL])),
+    h('div', { class: 'track', 'aria-hidden': 'true' }, h('span', { class: 'rng' }), h('span', { class: 'mid' }), h('span', { class: 'pin', style: `left:${pos}%` })),
+    h('p', { class: 'mb-ax-t' }, h('b', {}, side), `(${d.ja} ${sc[a.dom].toFixed(2)}・${e.lv.w})`, h('span', { class: 'mb-rel' }, `推定の確かさ: ${a.rel}`)));
+}
+/* MBTI の用語を、ビッグファイブの言葉に言い換える読み物 */
+const MBTI_WORDS = [
+  { ax: 'E / I', dom: 'E', t: '外向性(社交性・自己主張性・活力)', body: 'E は外向性が高め、I は低めにあたります。I は「人が苦手」という意味ではなく、にぎやかな場からエネルギーを得る度合いが低め、という意味合いです。' },
+  { ax: 'N / S', dom: 'O', t: '開放性(美的感性・知的好奇心・創造的想像力)', body: 'N(直観)は、想像力や抽象的な考えへの関心が高めな人、S(感覚)は、具体的で実際に役立つものを好む人にあたります。' },
+  { ax: 'F / T', dom: 'A', t: '協調性(思いやり・敬意・信用)', body: 'F(感情)は、人の気持ちや調和を重んじる人、T(思考)は、気持ちよりも筋道や率直さを重んじる人にあたります。T は「冷たい」ではなく、協調性が低めという意味です。' },
+  { ax: 'J / P', dom: 'C', t: '勤勉性(秩序・生産性・責任感)', body: 'J(判断)は、計画を立てて物事を決めていく人、P(知覚)は、状況に合わせて柔軟に進める人にあたります。' },
+  { ax: '対応なし', dom: 'N', t: '否定的情動性(不安・抑うつ・情緒不安定性)', body: '気持ちの揺れやすさにあたる軸は、MBTI の4軸にはありません。「A / T」のように別の軸として付け足している診断サイトもありますが、これは別の仕組みです。' }
+];
+function mbtiSection(sc, ref) {
+  const est = mbtiEstimate(sc, ref), mine = S.mbti;
+  const rerender = () => { ui.keepScroll = true; render(); };
+  let cmp = null;
+  if (mine.some(Boolean)) {
+    const rows = est.map((e, i) => mine[i] ? { e, g: mbtiGap(e, mine[i], sc, ref) } : null).filter(Boolean);
+    const n = k => rows.filter(r => r.g.kind === k).length;
+    const parts = [`${rows.length}軸のうち、${n('match')}軸が一致`];
+    if (n('mid')) parts.push(`${n('mid')}軸はどちらとも言えない範囲`);
+    if (n('gap')) parts.push(`${n('gap')}軸に違い`);
+    cmp = h('div', { class: 'mb-cmp' },
+      h('p', { class: 'mb-sum' }, parts.join('、') + '。'),
+      rows.map(r => h('div', { class: 'mb-row' },
+        h('span', { class: 'mb-bd ' + r.g.kind }, { match: '一致', gap: '違い', mid: '中間' }[r.g.kind]),
+        h('p', {}, `${r.e.a.pair.join(' / ')}: ${r.g.text}`))));
+  }
+  return h('section', { class: 'mbti', id: 'mbti', 'aria-labelledby': 'mb-h' },
+    h('h2', { id: 'mb-h' }, 'MBTI でいうと?', h('small', {}, '目安')),
+    h('p', { class: 'mb-lead' }, 'ビッグファイブの結果を、MBTI の4つの軸に当てはめた目安です。公式の MBTI 診断の結果ではありません。'),
+    h('div', { class: 'mb-type', role: 'img', 'aria-label': `推定: ${mbtiString(est)}` }, est.map(e => h('b', { class: e.letter ? '' : 'u' }, e.letter || '?'))),
+    h('p', { class: 'mb-cap' }, '「?」は、平均的でどちらとも言えない軸です。'),
+    est.map(e => mbtiAxisRow(e, sc)),
+    h('h3', {}, '自分の MBTI と比べる'),
+    h('p', { class: 'mb-lead' }, '測定済みの MBTI があれば入れてください。推定との違いを見られます。わかる軸だけで大丈夫です。'),
+    mbtiPicker(rerender), cmp,
+    h('details', { class: 'mb-more', open: ui.mbMore, ontoggle: e => { ui.mbMore = e.target.open; } },
+      h('summary', {}, 'MBTI の用語を、ビッグファイブで言い換える'),
+      h('div', { class: 'mb-words' }, MBTI_WORDS.map(w => h('div', { style: `--c:var(--c-${w.dom})` },
+        h('p', { class: 'mb-w-h' }, h('b', {}, w.ax), ' → ' + w.t), h('p', {}, w.body))),
+      h('p', { class: 'mb-w-n' }, 'MBTI は「型」(二択)、ビッグファイブは「程度」(連続した得点)を表します。同じ型の人でも、側面の得点は人によって違います。'))),
+    h('p', { class: 'mb-note' }, 'MBTI は The Myers & Briggs Foundation の商標です。このアプリは公式の MBTI とは関係がありません。推定は、先行研究で報告されている対応(E/I と S/N は相関が 0.7 前後、T/F と J/P は 0.4〜0.5 前後)にもとづく目安で、型ごとの基準値は使っていません。'));
+}
+
 /* ---------- 結果 ---------- */
 function resultView() {
   const res = S.result;
@@ -689,8 +842,13 @@ function resultView() {
         h('div', { class: 'ov-head' },
           h('span', { class: 'ov-name' }, d.ja),
           h('span', { class: 'ov-val num' }, h('b', {}, sc[d.id].toFixed(2)), '  ' + lv.w)),
-        bellSvg(z, d.id));
-    }));
+        bellSvg(sc, ref, d.id, d.id, 'compact'));
+    }),
+    h('button', { class: 'ov-row', type: 'button', style: '--c:var(--ink2)',
+      onclick: () => document.getElementById('mbti').scrollIntoView({ behavior: 'smooth', block: 'start' }) },
+      h('div', { class: 'ov-head' },
+        h('span', { class: 'ov-name' }, 'MBTI でいうと?'),
+        h('span', { class: 'ov-val num' }, h('b', {}, mbtiString(mbtiEstimate(sc, ref))), '  目安'))));
 
   const details = DOMAINS.map(d => domainSection(d, sc, ref));
 
@@ -703,7 +861,7 @@ function resultView() {
     picker,
     h('div', { class: 'layout' },
       h('aside', { class: 'side' }, summary),
-      h('div', { class: 'main' }, overview, h('div', { class: 'details' }, details,
+      h('div', { class: 'main' }, overview, h('div', { class: 'details' }, details, mbtiSection(sc, ref),
         h('div', { class: 'acts' },
           h('div', { class: 'row' },
             h('button', { class: 'btn primary', type: 'button', onclick: () => saveImage(sc, ref) }, '画像で保存'),
@@ -712,21 +870,20 @@ function resultView() {
             if (await ask('もう一度診断しますか', '新しい回答が終わるまで、今の結果は残ります。終わると新しい結果に置き換わります。', '診断する')) startFresh();
           } }, 'もう一度診断する')),
         h('p', { class: 'fineprint' },
-          '山は、論文の日本人成人サンプル(2019年のオンライン調査)の平均と標準偏差から描いた目安です。濃い部分があなたより下の人の割合、点線が平均です。側面の横線は、薄い帯が平均±1標準偏差(多くの人が収まる範囲)、中央の縦線が平均、丸があなたの位置です。側面は4項目の平均なので、領域より誤差が大きめです。点数の高低に良し悪しはありません。'))),
+          '山は、論文の日本人成人サンプル(2019年のオンライン調査)の平均と標準偏差から描いた目安です。横軸は1〜5点で、点線が比べる相手の平均、丸があなたの点数、山の濃い部分があなたより下の人にあたります。側面の横線は、薄い帯が平均±1標準偏差(多くの人が収まる範囲)、中央の縦線が平均、丸があなたの位置です。側面は4項目の平均なので、領域より誤差が大きめです。点数の高低に良し悪しはありません。'))),
     ),
     footer());
 }
 function domainSection(d, sc, ref) {
-  const z = zOf(sc, ref, d.id), lv = level(z), p = pctOf(z);
+  const z = zOf(sc, ref, d.id), lv = level(z);
   const text = lv.k >= 1 ? d.hi : lv.k <= -1 ? d.lo : d.mid;
   return h('section', { class: 'dom', id: 'dom-' + d.id, style: `--c:var(--c-${d.id})`, 'aria-labelledby': 'h-' + d.id },
     h('h2', { id: 'h-' + d.id }, d.ja, h('small', {}, d.en)),
     h('div', { class: 'dom-score' },
       h('span', { class: 'big' }, sc[d.id].toFixed(2)),
       h('span', { class: 'lvl' }, lv.w)),
-    h('p', { class: 'pct' }, `比べる相手の平均は ${NORMS[ref][d.id][0].toFixed(2)}。あなたの得点は、相手の約${p}%より高い位置です。`),
-    h('div', { class: 'bellbox' }, bellSvg(z, d.id, { h: 92 }),
-      h('div', { class: 'axis' }, h('span', {}, '低い'), h('span', {}, '平均'), h('span', {}, '高い'))),
+    h('p', { class: 'pct' }, `あなたの得点は、比べる相手のなかで${rankText(z)}にあたります(相手の平均は ${NORMS[ref][d.id][0].toFixed(2)})。`),
+    h('div', { class: 'bellbox' }, bellSvg(sc, ref, d.id, d.id, 'full')),
     h('p', { class: 'about' }, text),
     h('div', { class: 'facets' },
       h('p', { class: 'facets-note' }, `${d.ja}の3つの側面`),
@@ -753,9 +910,10 @@ function copyText(sc, ref, when) {
   const sm = summarize(sc, ref);
   const lines = [`BFI-2-J の結果(${when})`, `比べる相手: ${REFS.find(r => r.id === ref).label}`, '', `総評: ${sm.headline}`, ...sm.paras, ''];
   DOMAINS.forEach(d => {
-    lines.push(`${d.ja} ${sc[d.id].toFixed(2)}(${level(zOf(sc, ref, d.id)).w})`);
+    lines.push(`${d.ja} ${sc[d.id].toFixed(2)}(${level(zOf(sc, ref, d.id)).w}・${rankText(zOf(sc, ref, d.id))})`);
     d.facets.forEach(f => lines.push(`  ${f.ja} ${sc[f.id].toFixed(2)}(${level(zOf(sc, ref, f.id)).w})`));
   });
+  lines.push('', `MBTI でいうと(目安): ${mbtiString(mbtiEstimate(sc, ref))}(? は平均的でどちらとも言えない軸)`);
   lines.push('', '各得点は1〜5の平均です。');
   const txt = lines.join('\n');
   const fallback = () => {
@@ -825,26 +983,34 @@ function drawCard(sc, ref) {
   c.fillText('総評は、得点から決まったルールで自動生成した文章です。診断名ではありません。', M, H - 40);
   // ---- 区切り線 ----
   c.fillStyle = LIGHT.line; c.fillRect(M + LW + 35, 56, 2, H - 112);
-  // ---- 右: 5特性の山 ----
+  // ---- 右: 5特性(点数・上位/下位%・水準・山) ----
   summaryRows(sc, ref).forEach((r, i) => {
     const y0 = 56 + i * rowH, col = LIGHT[r.d.id];
     c.fillStyle = LIGHT.line; c.fillRect(RX, y0, RW, 2);
-    c.fillStyle = col; c.beginPath(); c.arc(RX + 14, y0 + 50, 12, 0, 7); c.fill();
-    c.fillStyle = LIGHT.ink; c.font = `700 40px ${SERIF}`; c.fillText(r.d.ja, RX + 40, y0 + 64);
-    c.textAlign = 'right'; c.font = `700 40px ${SANS}`; c.fillText(r.v.toFixed(2), RX + RW - 150, y0 + 64);
-    c.fillStyle = LIGHT.ink2; c.font = `500 30px ${SANS}`; c.fillText(r.lv.w, RX + RW, y0 + 64); c.textAlign = 'left';
-    // 山
-    const bx = RX, bw = RW, by = y0 + rowH - 20, bh = 84, ZM = 3;
-    const X = z => bx + (z + ZM) / (2 * ZM) * bw, Y = z => by - pdf(z) * bh;
-    const path = (z1) => { c.beginPath(); c.moveTo(X(-ZM), by); for (let z = -ZM; z <= z1 + 1e-9; z += 0.05) c.lineTo(X(z), Y(z)); c.lineTo(X(z1), by); c.closePath(); };
-    const zc = clamp(r.z, -ZM, ZM);
-    c.globalAlpha = .16; c.fillStyle = col; path(ZM); c.fill();
-    c.globalAlpha = .5; path(zc); c.fill(); c.globalAlpha = 1;
+    // 見出し行: 特性名 / 点数 / 上位・下位 / 水準
+    c.fillStyle = col; c.beginPath(); c.arc(RX + 14, y0 + 36, 12, 0, 7); c.fill();
+    c.fillStyle = LIGHT.ink; c.font = `700 38px ${SERIF}`; c.fillText(r.d.ja, RX + 40, y0 + 50);
+    c.textAlign = 'right';
+    c.fillStyle = LIGHT.ink2; c.font = `500 28px ${SANS}`; c.fillText(r.lv.w, RX + RW, y0 + 48);
+    c.fillText(rankText(r.z), RX + RW - 150, y0 + 48);
+    c.fillStyle = LIGHT.ink; c.font = `700 38px ${SANS}`; c.fillText(r.v.toFixed(2), RX + RW - 340, y0 + 50);
+    // 山(横軸は1〜5点。点線が比べる相手の平均)
+    const [mean, sd] = NORMS[ref][r.d.id];
+    const bx = RX + 8, bw = RW - 16, by = y0 + rowH - 38, bhh = 84;
+    const X = s => bx + (s - 1) / 4 * bw, Y = s => by - pdf((s - mean) / sd) * bhh;
+    const vc = clamp(r.v, 1, 5);
+    const path = s1 => { c.beginPath(); c.moveTo(X(1), by); for (let s = 1; s <= s1 + 1e-9; s += 0.02) c.lineTo(X(s), Y(s)); c.lineTo(X(s1), by); c.closePath(); };
+    c.globalAlpha = .16; c.fillStyle = col; path(5); c.fill();
+    c.globalAlpha = .5; path(vc); c.fill(); c.globalAlpha = 1;
     c.strokeStyle = col; c.lineWidth = 3; c.beginPath();
-    for (let z = -ZM; z <= ZM + 1e-9; z += 0.05) (z === -ZM ? c.moveTo(X(z), Y(z)) : c.lineTo(X(z), Y(z))); c.stroke();
-    c.strokeStyle = LIGHT.ink; c.lineWidth = 3.5; c.beginPath(); c.moveTo(X(zc), Y(zc)); c.lineTo(X(zc), by); c.stroke();
-    c.fillStyle = LIGHT.ink; c.strokeStyle = LIGHT.paper; c.lineWidth = 4; c.beginPath(); c.arc(X(zc), Y(zc), 10, 0, 7); c.fill(); c.stroke();
+    for (let s = 1; s <= 5 + 1e-9; s += 0.02) (s === 1 ? c.moveTo(X(s), Y(s)) : c.lineTo(X(s), Y(s))); c.stroke();
+    c.strokeStyle = LIGHT.ink2; c.lineWidth = 2; c.setLineDash([4, 6]); c.beginPath(); c.moveTo(X(mean), Y(mean)); c.lineTo(X(mean), by); c.stroke(); c.setLineDash([]);
+    c.strokeStyle = LIGHT.ink; c.lineWidth = 3.5; c.beginPath(); c.moveTo(X(vc), Y(vc)); c.lineTo(X(vc), by); c.stroke();
+    c.fillStyle = LIGHT.ink; c.strokeStyle = LIGHT.paper; c.lineWidth = 4; c.beginPath(); c.arc(X(vc), Y(vc), 9, 0, 7); c.fill(); c.stroke();
     c.strokeStyle = LIGHT.line; c.lineWidth = 2; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + bw, by); c.stroke();
+    c.fillStyle = LIGHT.ink2; c.font = `400 20px ${SANS}`;
+    for (let s = 1; s <= 5; s++) c.fillText(String(s), X(s), by + 26);
+    c.textAlign = 'left';
   });
   return cv;
 }
@@ -852,12 +1018,16 @@ function saveImage(sc, ref) {
   const cv = drawCard(sc, ref);
   cv.toBlob(async blob => {
     if (!blob) { toast('画像を作れませんでした'); return; }
-    const file = new File([blob], 'bfi2j-result.png', { type: 'image/png' });
+    const day = (S.result ? S.result.at : new Date().toISOString()).slice(0, 10).replace(/-/g, '');
+    const name = `bfi2j-result-${day}.png`;
+    const file = new File([blob], name, { type: 'image/png' });
+    // 共有シートは、指で操作する端末(iPhone・iPad・スマホ)だけ。PC は共有シートを出さず、そのままダウンロードする。
+    const touchFirst = window.matchMedia('(pointer: coarse)').matches;
     try {
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'BFI-2-J の結果' }); return; }
+      if (touchFirst && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'BFI-2-J の結果' }); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; }
     const url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: 'bfi2j-result.png' }); document.body.append(a); a.click(); a.remove();
+    const a = h('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000); toast('画像を保存しました');
   }, 'image/png');
 }
@@ -884,6 +1054,12 @@ function aboutView() {
     h('p', {}, '論文の成人サンプルは、2019年4月にオンライン調査会社を通じて集めた500名(男女各250名、20〜60代が各100名、平均44.9歳)です。年齢別は44歳以下と45歳以上、性別は女性と男性の平均・標準偏差が論文に載っています。'),
     h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '特性'), h('th', {}, '平均'), h('th', {}, '標準偏差'))), h('tbody', {}, rows)),
     h('p', {}, '分布は正規分布と仮定して描いています。論文が示すのは平均と標準偏差だけなので、「約○%より高い」は目安です。'),
+    h('h2', {}, 'MBTI でいうと? について'),
+    h('p', {}, '結果の最後にある「MBTI でいうと?」は、ビッグファイブの結果を MBTI の4軸に当てはめた目安です。先行研究(McCrae & Costa, 1989 など)で、E/I と外向性、S/N と開放性、T/F と協調性、J/P と勤勉性が対応すると報告されています。相関はおおよそ E/I と S/N で 0.7 前後、T/F と J/P で 0.4〜0.5 前後で、一致しないことも多くあります。'),
+    h('ul', {},
+      h('li', {}, 'MBTI は二択の型、ビッグファイブは連続した程度を測ります。平均的な軸は「?」にして、決めつけません。'),
+      h('li', {}, '型ごとの基準値は論文にないため、推定は目安です。測定済みの自分の MBTI を入れると、推定との違いと、側面から見た手がかりを出します。'),
+      h('li', {}, 'MBTI は The Myers & Briggs Foundation の商標です。このアプリは公式の MBTI とは関係がありません。')),
     h('h2', {}, '注意してほしいこと'),
     h('ul', {},
       h('li', {}, '自己評価です。そのときの気分や状況、自分をどう見ているかに影響されます。'),
@@ -894,6 +1070,7 @@ function aboutView() {
     h('p', {}, '回答と結果は、この端末のブラウザ(localStorage)にだけ保存します。サーバーへの送信も、外部の読み込みもありません。ブラウザのデータを消すと、回答も結果も消えます。'),
     h('h2', {}, '出典'),
     h('p', { class: 'cite' }, 'Yoshino, S., Shimotsukasa, T., Oshio, A., Hashimoto, Y., Ueno, Y., Mieda, T., Migiwa, I., Sato, T., Kawamoto, S., Soto, C. J., & John, O. P. (2022). A validation of the Japanese adaptation of the Big Five Inventory-2 (BFI-2-J). Frontiers in Psychology, 13, 924351. https://doi.org/10.3389/fpsyg.2022.924351'),
+    h('p', { class: 'cite' }, 'McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40.'),
     h('p', { class: 'cite' }, 'Soto, C. J., & John, O. P. (2017). The next Big Five Inventory (BFI-2): Developing and assessing a hierarchical model with 15 facets to enhance bandwidth, fidelity, and predictive power. Journal of Personality and Social Psychology, 113(1), 117–143.'),
     h('p', { class: 'cite' }, '日本語版の項目と採点方法: 大塩研究室(早稲田大学)「日本語版 Big Five Inventory-2(BFI-2-J)」'),
     h('p', {}, 'この画面の説明文(各特性・側面の文章)は、論文の記述をもとにこのアプリの作者が書いたものです。'));
